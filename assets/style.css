@@ -511,6 +511,8 @@ main, header, footer, nav { position: relative; z-index: 1; }
 
 .rail-card:hover .rail-photo-img { filter: grayscale(0); transform: scale(1.06); }
 
+.rail-photo-img-top { object-position: center 12%; }
+
 .rail-photo.photo-missing .rail-photo-img { display: none; }
 
 .rail-icon-fallback {

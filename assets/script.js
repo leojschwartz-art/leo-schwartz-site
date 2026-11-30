@@ -5,6 +5,7 @@ const phrases = [
   "mountain biker.",
   "skier.",
   "disc golf player.",
+  "AI enthusiast.",
   "Eagles fan for better or worse.",
 ];
 

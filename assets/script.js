@@ -86,8 +86,8 @@ const phrases = [
   function updateFill() {
     const rect = container.getBoundingClientRect();
     const viewportH = window.innerHeight;
-    const total = rect.height - viewportH * 0.4;
-    const traveled = viewportH * 0.75 - rect.top;
+    const total = rect.height - viewportH * 0.55;
+    const traveled = viewportH * 1.05 - rect.top;
     const pct = total > 0 ? Math.min(Math.max(traveled / total, 0), 1) : 0;
     fill.style.height = (pct * 100) + '%';
   }

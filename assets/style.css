@@ -724,6 +724,21 @@ main, header, footer, nav { position: relative; z-index: 1; }
   max-width: 56ch;
 }
 
+.timeline-link {
+  display: inline-flex;
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--lime);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+  transition: opacity 0.25s ease;
+}
+
+.timeline-link:hover { opacity: 0.75; }
+
 /* ---------- contact ---------- */
 
 .contact-section { text-align: center; display: flex; flex-direction: column; align-items: center; }

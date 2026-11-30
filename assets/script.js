@@ -1,12 +1,12 @@
 // --- Typewriter hero tagline ---
 const phrases = [
-  "biography reader.",
-  "Children's Miracle Network philanthropy event organizer.",
-  "mountain biker.",
-  "skier.",
-  "disc golf player.",
-  "AI enthusiast.",
-  "Eagles fan for better or worse.",
+  "a biography reader.",
+  "a Children's Miracle Network philanthropy event organizer.",
+  "a mountain biker.",
+  "a skier.",
+  "a disc golf player.",
+  "an AI enthusiast.",
+  "an Eagles fan for better or worse.",
 ];
 
 (function typewriter() {

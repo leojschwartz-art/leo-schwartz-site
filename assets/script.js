@@ -1,6 +1,6 @@
 // --- Typewriter hero tagline ---
 const phrases = [
-  "finance & real estate analyst.",
+  "biography reader.",
   "Children's Miracle Network organizer.",
   "mountain biker & skier.",
   "Syracuse '26.",
@@ -54,7 +54,7 @@ const phrases = [
 
 // --- Scroll reveal ---
 (function scrollReveal() {
-  const targets = document.querySelectorAll('.section-head, .rail-card, .number-item, .contact-title, .contact-sub, .contact-links');
+  const targets = document.querySelectorAll('.section-head, .rail-card, .contact-title, .contact-sub, .contact-links');
   targets.forEach((t) => t.classList.add('reveal'));
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -65,37 +65,6 @@ const phrases = [
     });
   }, { threshold: 0.15 });
   targets.forEach((t) => io.observe(t));
-})();
-
-// --- Animated stat counters ---
-(function animateNumbers() {
-  const items = document.querySelectorAll('.number-item');
-  function animate(item) {
-    const target = parseFloat(item.dataset.target);
-    const prefix = item.dataset.prefix || '';
-    const suffix = item.dataset.suffix !== undefined ? item.dataset.suffix : '';
-    const decimal = item.dataset.decimal === 'true';
-    const valueEl = item.querySelector('.number-value');
-    const duration = 1200;
-    const start = performance.now();
-    function frame(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = target * eased;
-      valueEl.textContent = prefix + (decimal ? current.toFixed(2) : Math.round(current)) + suffix;
-      if (progress < 1) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        animate(entry.target);
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.4 });
-  items.forEach((item) => io.observe(item));
 })();
 
 // --- Timeline reveal + scroll-fill line ---
@@ -297,7 +266,7 @@ const phrases = [
       const dmy = particles[i].y - mouse.y;
       const mdist = Math.sqrt(dmx * dmx + dmy * dmy);
       if (mdist < MOUSE_DIST) {
-        ctx.strokeStyle = `rgba(240, 178, 60, ${0.35 * (1 - mdist / MOUSE_DIST)})`;
+        ctx.strokeStyle = `rgba(79, 195, 255, ${0.35 * (1 - mdist / MOUSE_DIST)})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(particles[i].x, particles[i].y);

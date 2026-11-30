@@ -425,8 +425,7 @@ main, header, footer, nav { position: relative; z-index: 1; }
   100% { transform: scale(1); }
 }
 
-.rail-card[data-accent="lime"] { --rail-accent: var(--lime); }
-.rail-card[data-accent="orange"] { --rail-accent: var(--orange); }
+.rail-card { --rail-accent: var(--lime); }
 
 .rail-card-inner {
   position: relative;
@@ -479,6 +478,21 @@ main, header, footer, nav { position: relative; z-index: 1; }
 .rail-card:hover .rail-card-face {
   border-color: var(--rail-accent, var(--lime));
   background: rgba(244, 237, 225, 0.065);
+}
+
+.rail-card:not(.seen) .rail-card-front {
+  border-color: var(--rail-accent);
+  animation: cardGlowPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes cardGlowPulse {
+  0%, 100% { box-shadow: 0 0 0 1px var(--rail-accent), 0 0 14px 0px color-mix(in srgb, var(--rail-accent) 40%, transparent); }
+  50% { box-shadow: 0 0 0 1px var(--rail-accent), 0 0 26px 3px color-mix(in srgb, var(--rail-accent) 60%, transparent); }
+}
+
+.rail-card.seen .rail-card-front {
+  animation: none;
+  box-shadow: none;
 }
 
 .rail-card-back {

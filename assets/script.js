@@ -146,7 +146,10 @@ const phrases = [
       if (moved > 8) return;
       const revealing = !card.classList.contains('is-flipped');
       card.classList.toggle('is-flipped');
-      if (revealing) rewardBurst(card, e.clientX, e.clientY);
+      if (revealing) {
+        card.classList.add('seen');
+        rewardBurst(card, e.clientX, e.clientY);
+      }
     });
   });
 })();

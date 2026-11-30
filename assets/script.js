@@ -125,8 +125,7 @@ const phrases = [
 (function linkedin() {
   const link = document.getElementById('linkedin-link');
   if (!link) return;
-  // TODO: confirm/replace with Leo's real LinkedIn profile URL
-  link.href = 'https://www.linkedin.com/in/leo-schwartz';
+  link.href = 'https://www.linkedin.com/in/leojschwartz/';
   link.target = '_blank';
   link.rel = 'noopener';
 })();

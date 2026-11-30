@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leo Schwartz</title>
+<meta name="description" content="Leo Schwartz — Finance & Real Estate, Syracuse '26. Mountain biker, mentor, lifelong Eagles fan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0a0c'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-style='italic' font-size='58' fill='%23d7ff4e' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Fraunces:ital,wght@1,400;1,500&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<canvas id="net-canvas" aria-hidden="true"></canvas>
+<div class="progress-bar" aria-hidden="true"><span id="progress-fill"></span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-mark">Leo Schwartz</a>
+  <div class="nav-links">
+    <a href="#beyond" class="wiggle-link">Beyond</a>
+    <a href="#numbers" class="wiggle-link">Numbers</a>
+    <a href="#timeline" class="wiggle-link">Timeline</a>
+    <a href="#contact" class="wiggle-link nav-cta">Contact</a>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Finance &amp; Real Estate — Syracuse '26</p>
+      <h1 class="hero-title">
+        <span class="line line-cream">Leo</span>
+        <span class="line line-accent">Schwartz</span>
+      </h1>
+      <p class="hero-lede">Hi — I underwrite deals, mentor first-years into Whitman, and spend the rest of
+        my time as a <span id="typewriter" class="typewriter"></span><span class="tw-cursor">|</span></p>
+      <div class="hero-actions">
+        <a href="#timeline" class="btn btn-fill wiggle-link">See the track record</a>
+        <a href="assets/Leo-Schwartz-Resume.pdf" class="btn btn-line wiggle-link" download>Download résumé</a>
+      </div>
+    </div>
+    <div class="hero-photo" id="hero-photo-wrap">
+      <span class="hero-photo-ring" aria-hidden="true"></span>
+      <div class="hero-photo-frame" id="hero-photo-frame">
+        <img src="assets/leo-photo.jpg" alt="Leo Schwartz" id="hero-photo-img">
+      </div>
+      <span class="hero-photo-tag">Syracuse, NY</span>
+    </div>
+  </div>
+  <a href="#beyond" class="scroll-cue">
+    <span class="scroll-cue-text">Scroll</span>
+    <span class="scroll-cue-line"><span></span></span>
+  </a>
+</header>
+
+<main>
+
+  <section id="beyond" class="section beyond-section">
+    <div class="section-head">
+      <p class="eyebrow">01 — Off the clock</p>
+      <h2 class="section-title">Beyond the résumé</h2>
+      <p class="section-sub">The résumé covers what I've worked on. Drag, scroll, or wheel through what I'm
+        like when I'm not in Excel.</p>
+    </div>
+
+    <div class="rail-wrap">
+      <div class="rail-track" id="rail-track">
+
+        <article class="rail-card" data-accent="lime">
+          <span class="rail-index">01</span>
+          <div class="rail-photo">
+            <img src="assets/photos/hiking.jpg" alt="Leo hiking" class="rail-photo-img">
+            <span class="rail-icon-fallback icon-mountain" aria-hidden="true"></span>
+          </div>
+          <h3>Hiking &amp; MTB</h3>
+        </article>
+
+        <article class="rail-card" data-accent="orange">
+          <span class="rail-index">02</span>
+          <div class="rail-photo">
+            <img src="assets/photos/skiing.jpg" alt="Leo skiing" class="rail-photo-img">
+            <span class="rail-icon-fallback icon-ski" aria-hidden="true"></span>
+          </div>
+          <h3>Skiing</h3>
+        </article>
+
+        <article class="rail-card" data-accent="lime">
+          <span class="rail-index">03</span>
+          <div class="rail-photo">
+            <img src="assets/photos/lifting.jpg" alt="Leo weight training" class="rail-photo-img">
+            <span class="rail-icon-fallback icon-dumbbell" aria-hidden="true"></span>
+          </div>
+          <h3>Weight Training</h3>
+        </article>
+
+        <article class="rail-card" data-accent="orange">
+          <span class="rail-index">04</span>
+          <div class="rail-photo">
+            <img src="assets/photos/eagles.jpg" alt="Leo at an Eagles game" class="rail-photo-img">
+            <span class="rail-icon-fallback icon-football" aria-hidden="true"></span>
+          </div>
+          <h3>Eagles Football</h3>
+        </article>
+
+        <article class="rail-card" data-accent="lime">
+          <span class="rail-index">05</span>
+          <div class="rail-photo">
+            <img src="assets/photos/giving-back.jpg" alt="Leo at the 5K he organized for Children's Miracle Network" class="rail-photo-img">
+            <span class="rail-icon-fallback icon-heart" aria-hidden="true"></span>
+          </div>
+          <h3>Giving Back</h3>
+        </article>
+
+      </div>
+    </div>
+    <div class="rail-progress" aria-hidden="true"><span id="rail-progress-fill"></span></div>
+  </section>
+
+  <section id="numbers" class="section numbers-section">
+    <div class="section-head">
+      <p class="eyebrow">02 — By the numbers</p>
+      <h2 class="section-title">Receipts</h2>
+    </div>
+    <div class="numbers-grid">
+      <div class="number-item" data-target="14" data-prefix="$" data-suffix="K+">
+        <span class="number-value">$0K+</span>
+        <span class="number-label">raised for causes I actually care about</span>
+      </div>
+      <div class="number-item" data-target="20" data-suffix="">
+        <span class="number-value">0</span>
+        <span class="number-label">first-years mentored into Whitman</span>
+      </div>
+      <div class="number-item" data-target="3.56" data-decimal="true">
+        <span class="number-value">0.00</span>
+        <span class="number-label">GPA, Renée Crown Honors</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline" class="section timeline-section">
+    <div class="section-head">
+      <p class="eyebrow">03 — Track record</p>
+      <h2 class="section-title">The timeline</h2>
+      <p class="section-sub">Reverse-chronological, like it should be. Scroll to watch the line catch up.</p>
+    </div>
+
+    <div class="timeline" id="timeline-list">
+      <div class="timeline-line" aria-hidden="true"><span class="timeline-line-fill" id="timeline-fill"></span></div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Right now</div>
+        <div class="timeline-body">
+          <h3>Finishing up at Syracuse</h3>
+          <p>Full detail's in the résumé — let's talk about what's next.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2024 – Present</div>
+        <div class="timeline-body">
+          <h3>Co-Founder, TAMID @ Syracuse · Peer Mentor</h3>
+          <p>Built a chapter from zero — 70+ interviews — and mentored 20 students into Whitman.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2026</div>
+        <div class="timeline-body">
+          <h3>Summer Analyst · BHI</h3>
+          <p>$800M+ in credit analyzed; pitched a process-improvement plan straight to the CIO.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2025</div>
+        <div class="timeline-body">
+          <h3>Summer Analyst · Aptitude Development</h3>
+          <p>Brought new internal tools to the underwriting team.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2024</div>
+        <div class="timeline-body">
+          <h3>Summer Intern · Needle Point Homes</h3>
+          <p>Acquisition, development &amp; leasing across 11 properties.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2024</div>
+        <div class="timeline-body">
+          <h3>Summer Intern · The Athlete Group</h3>
+          <p>Built investor decks and analyzed NIL partnership trends.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Syracuse '26</div>
+        <div class="timeline-body">
+          <h3>Finance &amp; Real Estate, Whitman School</h3>
+          <p>Where this all started. Markets, real estate finance, and models that don't break under
+            questions.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact" class="section contact-section">
+    <p class="eyebrow">04 — Say hi</p>
+    <h2 class="contact-title">Let's talk.</h2>
+    <p class="contact-sub">Open to conversations about finance, real estate, and the causes I'm building
+      along the way.</p>
+    <div class="contact-links">
+      <a href="mailto:leojschwartz@gmail.com" class="btn btn-fill wiggle-link">Email me</a>
+      <a href="#" id="linkedin-link" class="btn btn-line wiggle-link">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>Hand-built by Leo Schwartz</span>
+  <span class="footer-dot">—</span>
+  <span>HTML, CSS, and a lot of JS. No template.</span>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

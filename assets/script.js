@@ -146,9 +146,10 @@ const phrases = [
       const moved = Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY);
       if (moved > 8) return;
       const revealing = !card.classList.contains('is-flipped');
+      const firstReveal = revealing && !card.classList.contains('seen');
       card.classList.toggle('is-flipped');
 
-      if (revealing) {
+      if (firstReveal) {
         card.classList.add('seen');
         rewardBurst(card, e.clientX, e.clientY);
       }

@@ -297,7 +297,7 @@ const phrases = [
       const dmy = particles[i].y - mouse.y;
       const mdist = Math.sqrt(dmx * dmx + dmy * dmy);
       if (mdist < MOUSE_DIST) {
-        ctx.strokeStyle = `rgba(215, 255, 78, ${0.35 * (1 - mdist / MOUSE_DIST)})`;
+        ctx.strokeStyle = `rgba(240, 178, 60, ${0.35 * (1 - mdist / MOUSE_DIST)})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(particles[i].x, particles[i].y);

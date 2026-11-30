@@ -4,8 +4,8 @@
   --cream: #f4ede1;
   --cream-dim: rgba(244, 237, 225, 0.58);
   --cream-faint: rgba(244, 237, 225, 0.32);
-  --lime: #d7ff4e;
-  --orange: #ff5d3a;
+  --lime: #f0b23c;
+  --orange: #c1442c;
   --line: rgba(244, 237, 225, 0.14);
   --card-bg: rgba(244, 237, 225, 0.04);
   --card-border: rgba(244, 237, 225, 0.12);
@@ -433,12 +433,6 @@ main, header, footer, nav { position: relative; z-index: 1; }
 .rail-card[data-accent="lime"] { --rail-accent: var(--lime); }
 .rail-card[data-accent="orange"] { --rail-accent: var(--orange); }
 
-.rail-index {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--cream-faint);
-}
-
 .rail-photo {
   position: relative;
   aspect-ratio: 4 / 5;
@@ -516,7 +510,8 @@ main, header, footer, nav { position: relative; z-index: 1; }
 
 .numbers-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 620px;
   gap: 2rem;
   border-top: 1px solid var(--line);
   padding-top: 2.5rem;

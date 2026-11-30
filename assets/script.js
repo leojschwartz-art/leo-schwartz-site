@@ -158,6 +158,23 @@ const phrases = [
   });
 })();
 
+// --- Beyond-the-resume flip cards ---
+(function flipCards() {
+  document.querySelectorAll('.rail-card').forEach((card) => {
+    let downX = 0;
+    let downY = 0;
+    card.addEventListener('pointerdown', (e) => {
+      downX = e.clientX;
+      downY = e.clientY;
+    });
+    card.addEventListener('click', (e) => {
+      const moved = Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY);
+      if (moved > 8) return;
+      card.classList.toggle('is-flipped');
+    });
+  });
+})();
+
 // --- Wiggle links (per-letter hover animation) ---
 (function wiggleLinks() {
   const links = document.querySelectorAll('.wiggle-link');

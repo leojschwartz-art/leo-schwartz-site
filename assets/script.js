@@ -3,7 +3,6 @@ const phrases = [
   "biography reader.",
   "Children's Miracle Network organizer.",
   "mountain biker & skier.",
-  "Syracuse '26.",
   "Eagles fan for better or worse.",
 ];
 

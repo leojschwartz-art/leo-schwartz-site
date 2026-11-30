@@ -135,8 +135,6 @@ const phrases = [
 
 // --- Beyond-the-resume flip cards ---
 (function flipCards() {
-  const autoFlipTimers = new WeakMap();
-
   document.querySelectorAll('.rail-card').forEach((card) => {
     let downX = 0;
     let downY = 0;
@@ -150,20 +148,9 @@ const phrases = [
       const revealing = !card.classList.contains('is-flipped');
       card.classList.toggle('is-flipped');
 
-      const existingTimer = autoFlipTimers.get(card);
-      if (existingTimer) {
-        clearTimeout(existingTimer);
-        autoFlipTimers.delete(card);
-      }
-
       if (revealing) {
         card.classList.add('seen');
         rewardBurst(card, e.clientX, e.clientY);
-        const timer = setTimeout(() => {
-          card.classList.remove('is-flipped');
-          autoFlipTimers.delete(card);
-        }, 15000);
-        autoFlipTimers.set(card, timer);
       }
     });
   });
@@ -217,13 +204,13 @@ function rewardBurst(card, x, y) {
 function flashBackground(color) {
   const el = document.getElementById('bg-flash');
   if (!el) return;
-  el.style.background = `radial-gradient(circle at 50% 30%, ${color} 0%, transparent 70%)`;
+  el.style.background = color;
   el.getAnimations().forEach((a) => a.cancel());
   el.animate([
     { opacity: 0 },
-    { opacity: 0.16, offset: 0.25 },
+    { opacity: 0.5, offset: 0.15 },
     { opacity: 0 },
-  ], { duration: 1100, easing: 'ease-out' });
+  ], { duration: 900, easing: 'ease-out' });
 }
 
 // --- Wiggle links (per-letter hover animation) ---

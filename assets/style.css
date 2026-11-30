@@ -58,9 +58,10 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 #bg-flash {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: 40;
   pointer-events: none;
   opacity: 0;
+  mix-blend-mode: screen;
 }
 
 .progress-bar {
@@ -586,6 +587,13 @@ main, header, footer, nav { position: relative; z-index: 1; }
   mask-repeat: no-repeat;
   mask-position: center;
 }
+
+.rail-icon-fallback.icon-mountain { background-color: #5a8f5e; }
+.rail-icon-fallback.icon-ski { background-color: #8ec9f0; }
+.rail-icon-fallback.icon-dumbbell { background-color: #9aa0a6; }
+.rail-icon-fallback.icon-football { background-color: #8b5a2b; }
+.rail-icon-fallback.icon-heart { background-color: #e0383f; }
+.rail-icon-fallback.icon-book { background-color: #a97c50; }
 
 .icon-mountain { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M2 40 L17 14 L24 25 L29 17 L46 40 Z' stroke='black' stroke-width='3' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M2 40 L17 14 L24 25 L29 17 L46 40 Z' stroke='black' stroke-width='3' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 

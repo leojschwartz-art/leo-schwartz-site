@@ -144,10 +144,55 @@ const phrases = [
     card.addEventListener('click', (e) => {
       const moved = Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY);
       if (moved > 8) return;
+      const revealing = !card.classList.contains('is-flipped');
       card.classList.toggle('is-flipped');
+      if (revealing) rewardBurst(card, e.clientX, e.clientY);
     });
   });
 })();
+
+function rewardBurst(card, x, y) {
+  const accent = getComputedStyle(card).getPropertyValue('--rail-accent').trim()
+    || getComputedStyle(document.documentElement).getPropertyValue('--lime').trim();
+
+  card.classList.remove('pop');
+  void card.offsetWidth;
+  card.classList.add('pop');
+  card.addEventListener('animationend', () => card.classList.remove('pop'), { once: true });
+
+  const glow = document.createElement('span');
+  glow.className = 'reward-glow';
+  glow.style.background = `radial-gradient(circle, ${accent}99 0%, transparent 70%)`;
+  glow.style.left = x + 'px';
+  glow.style.top = y + 'px';
+  document.body.appendChild(glow);
+  const glowAnim = glow.animate([
+    { transform: 'scale(0.4)', opacity: 0.9 },
+    { transform: 'scale(5)', opacity: 0 },
+  ], { duration: 550, easing: 'ease-out' });
+  glowAnim.onfinish = () => glow.remove();
+
+  const colors = [accent, '#f4ede1'];
+  for (let i = 0; i < 10; i++) {
+    const spark = document.createElement('span');
+    spark.className = 'reward-spark';
+    spark.style.background = colors[i % colors.length];
+    spark.style.left = x + 'px';
+    spark.style.top = y + 'px';
+    document.body.appendChild(spark);
+    const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.3;
+    const distance = 40 + Math.random() * 30;
+    const dx = Math.cos(angle) * distance;
+    const dy = Math.sin(angle) * distance;
+    const anim = spark.animate([
+      { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+      { transform: `translate(${dx}px, ${dy}px) scale(0)`, opacity: 0 },
+    ], { duration: 500 + Math.random() * 200, easing: 'cubic-bezier(.2,.7,.3,1)' });
+    anim.onfinish = () => spark.remove();
+  }
+
+  if (navigator.vibrate) navigator.vibrate(12);
+}
 
 // --- Wiggle links (per-letter hover animation) ---
 (function wiggleLinks() {

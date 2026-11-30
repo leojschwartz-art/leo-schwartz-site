@@ -96,33 +96,6 @@ const phrases = [
   updateFill();
 })();
 
-// --- Beyond-the-resume horizontal rail: wheel redirect + progress bar ---
-(function rail() {
-  const track = document.getElementById('rail-track');
-  const progressFill = document.getElementById('rail-progress-fill');
-  if (!track) return;
-
-  track.addEventListener('wheel', (e) => {
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-      const atStart = track.scrollLeft <= 0 && e.deltaY < 0;
-      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1 && e.deltaY > 0;
-      if (!atStart && !atEnd) {
-        e.preventDefault();
-        track.scrollLeft += e.deltaY;
-      }
-    }
-  }, { passive: false });
-
-  function updateProgress() {
-    if (!progressFill) return;
-    const max = track.scrollWidth - track.clientWidth;
-    const pct = max > 0 ? (track.scrollLeft / max) * 100 : 0;
-    progressFill.style.width = Math.max(pct, 4) + '%';
-  }
-  track.addEventListener('scroll', updateProgress, { passive: true });
-  updateProgress();
-})();
-
 // --- LinkedIn link ---
 (function linkedin() {
   const link = document.getElementById('linkedin-link');

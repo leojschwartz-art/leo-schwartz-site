@@ -513,6 +513,8 @@ main, header, footer, nav { position: relative; z-index: 1; }
 
 .rail-photo-img-top { object-position: center 12%; }
 
+.rail-photo-img-eagles { object-position: 46% 22%; }
+
 .rail-photo.photo-missing .rail-photo-img { display: none; }
 
 .rail-icon-fallback {

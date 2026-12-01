@@ -26,6 +26,36 @@
   });
 })();
 
+// --- Mobile nav menu ---
+(function navMenu() {
+  const burger = document.getElementById('nav-burger');
+  const menu = document.getElementById('nav-mobile-menu');
+  if (!burger || !menu) return;
+
+  function close() {
+    burger.classList.remove('is-open');
+    menu.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('nav-menu-open');
+  }
+
+  function open() {
+    burger.classList.add('is-open');
+    menu.classList.add('is-open');
+    burger.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('nav-menu-open');
+  }
+
+  burger.addEventListener('click', () => {
+    if (burger.classList.contains('is-open')) close();
+    else open();
+  });
+
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 640) close(); });
+})();
+
 // --- Typewriter hero tagline ---
 const phrases = [
   "a biography reader.",

@@ -577,6 +577,7 @@ main, header, footer, nav { position: relative; z-index: 1; }
 .rail-photo.photo-missing .rail-photo-img { display: none; }
 
 .rail-icon-fallback {
+  display: none;
   width: 40px;
   height: 40px;
   background-color: var(--rail-accent, var(--lime));
@@ -587,6 +588,8 @@ main, header, footer, nav { position: relative; z-index: 1; }
   mask-repeat: no-repeat;
   mask-position: center;
 }
+
+.rail-photo.photo-missing .rail-icon-fallback { display: block; }
 
 .rail-icon-fallback.icon-mountain { background-color: #5a8f5e; }
 .rail-icon-fallback.icon-ski { background-color: #8ec9f0; }

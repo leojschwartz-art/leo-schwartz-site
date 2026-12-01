@@ -694,7 +694,7 @@ main, header, footer, nav { position: relative; z-index: 1; }
 .timeline-dot {
   position: absolute;
   left: calc(clamp(2.5rem, 6vw, 4rem) * -1 - 10px);
-  top: -4px;
+  top: 18px;
   width: 36px;
   height: 36px;
   border-radius: 50%;

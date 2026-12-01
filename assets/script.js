@@ -1,3 +1,10 @@
+// --- Print the real resume PDF instead of the page ---
+(function printResume() {
+  window.addEventListener('beforeprint', function () {
+    window.location.href = 'assets/Leo-Schwartz-Resume.pdf';
+  });
+})();
+
 // --- Dark / light theme toggle ---
 (function themeToggle() {
   const btn = document.getElementById('theme-toggle');

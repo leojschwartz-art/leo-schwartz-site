@@ -130,11 +130,10 @@ const phrases = [
   targets.forEach((t) => io.observe(t));
 })();
 
-// --- Timeline reveal + scroll-fill line ---
+// --- Timeline reveal ---
 (function timeline() {
   const container = document.getElementById('timeline-list');
-  const fill = document.getElementById('timeline-fill');
-  if (!container || !fill) return;
+  if (!container) return;
   const items = container.querySelectorAll('.timeline-item');
 
   const io = new IntersectionObserver((entries) => {
@@ -143,19 +142,6 @@ const phrases = [
     });
   }, { threshold: 0.3 });
   items.forEach((item) => io.observe(item));
-
-  function updateFill() {
-    const rect = container.getBoundingClientRect();
-    const viewportH = window.innerHeight;
-    const startTop = viewportH * 0.6;
-    const total = startTop * 0.5 + rect.height;
-    const traveled = startTop - rect.top;
-    const pct = total > 0 ? Math.min(Math.max(traveled / total, 0), 1) : 0;
-    fill.style.height = (pct * 100) + '%';
-  }
-  window.addEventListener('scroll', updateFill, { passive: true });
-  window.addEventListener('resize', updateFill);
-  updateFill();
 })();
 
 // --- LinkedIn link ---

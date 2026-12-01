@@ -133,6 +133,18 @@ const phrases = [
   });
 })();
 
+// --- Timeline company logo graceful fallback ---
+(function timelineLogos() {
+  document.querySelectorAll('.timeline-logo').forEach((img) => {
+    function markMissing() { img.classList.add('logo-missing'); }
+    if (img.complete && img.naturalWidth === 0) {
+      markMissing();
+    } else {
+      img.addEventListener('error', markMissing);
+    }
+  });
+})();
+
 // --- Beyond-the-resume flip cards ---
 (function flipCards() {
   document.querySelectorAll('.rail-card').forEach((card) => {

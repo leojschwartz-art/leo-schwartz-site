@@ -719,11 +719,31 @@ main, header, footer, nav { position: relative; z-index: 1; }
   margin-bottom: 0.5rem;
 }
 
+.timeline-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 7px;
+  background: var(--bg-raised);
+  border: 1px solid var(--card-border);
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+.timeline-logo.logo-missing { display: none; }
+
 .timeline-body h3 {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(1.15rem, 2.2vw, 1.55rem);
-  margin: 0 0 0.5rem;
+  margin: 0;
 }
 
 .timeline-body p {

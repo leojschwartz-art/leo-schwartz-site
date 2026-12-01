@@ -104,16 +104,12 @@ const phrases = [
   tick();
 })();
 
-// --- Nav background on scroll + top progress bar ---
+// --- Nav background on scroll ---
 (function scrollChrome() {
   const nav = document.getElementById('nav');
-  const fill = document.getElementById('progress-fill');
   function onScroll() {
-    if (!nav || !fill) return;
+    if (!nav) return;
     nav.classList.toggle('is-scrolled', window.scrollY > 12);
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-    fill.style.width = pct + '%';
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

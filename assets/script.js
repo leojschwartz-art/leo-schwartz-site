@@ -56,7 +56,7 @@ const phrases = [
 
 // --- Scroll reveal ---
 (function scrollReveal() {
-  const targets = document.querySelectorAll('.section-head, .rail-card, .contact-title, .contact-sub, .contact-links');
+  const targets = document.querySelectorAll('.section-head, .rail-card, .contact-title, .contact-links');
   targets.forEach((t) => t.classList.add('reveal'));
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {

@@ -782,13 +782,6 @@ main, header, footer, nav { position: relative; z-index: 1; }
   font-size: clamp(3rem, 9vw, 6rem);
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  margin: 0 0 1.25rem;
-}
-
-.contact-sub {
-  max-width: 48ch;
-  color: var(--cream-dim);
-  font-size: clamp(0.98rem, 1.5vw, 1.15rem);
   margin: 0 0 2.4rem;
 }
 

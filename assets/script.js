@@ -161,8 +161,6 @@ function rewardBurst(card, x, y) {
   const accent = getComputedStyle(card).getPropertyValue('--rail-accent').trim()
     || getComputedStyle(document.documentElement).getPropertyValue('--lime').trim();
 
-  flashBackground(accent);
-
   card.classList.remove('pop');
   void card.offsetWidth;
   card.classList.add('pop');
@@ -200,18 +198,6 @@ function rewardBurst(card, x, y) {
   }
 
   if (navigator.vibrate) navigator.vibrate(12);
-}
-
-function flashBackground(color) {
-  const el = document.getElementById('bg-flash');
-  if (!el) return;
-  el.style.background = color;
-  el.getAnimations().forEach((a) => a.cancel());
-  el.animate([
-    { opacity: 0 },
-    { opacity: 0.5, offset: 0.15 },
-    { opacity: 0 },
-  ], { duration: 900, easing: 'ease-out' });
 }
 
 // --- Wiggle links (per-letter hover animation) ---

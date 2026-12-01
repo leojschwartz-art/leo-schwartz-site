@@ -111,12 +111,19 @@ const phrases = [
   const wrap = document.getElementById('hero-photo-wrap');
   const img = document.getElementById('hero-photo-img');
   if (!wrap || !img) return;
+  let retried = false;
   function markMissing() { wrap.classList.add('img-missing'); }
-  if (img.complete && img.naturalWidth === 0) {
-    markMissing();
-  } else {
-    img.addEventListener('error', markMissing);
+  function handleError() {
+    if (!retried) {
+      retried = true;
+      const src = img.getAttribute('src');
+      img.src = src + (src.includes('?') ? '&' : '?') + 'retry=' + Date.now();
+    } else {
+      markMissing();
+    }
   }
+  img.addEventListener('error', handleError);
+  if (img.complete && img.naturalWidth === 0) handleError();
 })();
 
 // --- Beyond-the-resume photo graceful fallback ---
@@ -124,11 +131,23 @@ const phrases = [
   document.querySelectorAll('.rail-photo').forEach((wrap) => {
     const img = wrap.querySelector('.rail-photo-img');
     if (!img) return;
+    let retried = false;
+    function markLoaded() { wrap.classList.add('photo-loaded'); }
     function markMissing() { wrap.classList.add('photo-missing'); }
-    if (img.complete && img.naturalWidth === 0) {
-      markMissing();
-    } else {
-      img.addEventListener('error', markMissing);
+    function handleError() {
+      if (!retried) {
+        retried = true;
+        const src = img.getAttribute('src');
+        img.src = src + (src.includes('?') ? '&' : '?') + 'retry=' + Date.now();
+      } else {
+        markMissing();
+      }
+    }
+    img.addEventListener('load', markLoaded);
+    img.addEventListener('error', handleError);
+    if (img.complete) {
+      if (img.naturalWidth > 0) markLoaded();
+      else handleError();
     }
   });
 })();

@@ -547,6 +547,17 @@ main, header, footer, nav { position: relative; z-index: 1; }
   display: flex;
   align-items: center;
   justify-content: center;
+  animation: photoLoading 1.6s ease-in-out infinite;
+}
+
+.rail-photo.photo-loaded,
+.rail-photo.photo-missing {
+  animation: none;
+}
+
+@keyframes photoLoading {
+  0%, 100% { background-color: var(--bg-raised); }
+  50% { background-color: var(--card-bg-hover, rgba(244, 237, 225, 0.09)); }
 }
 
 .rail-photo-img {

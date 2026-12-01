@@ -23,7 +23,7 @@ const phrases = [
       el.textContent = phrase.slice(0, charIndex);
       if (charIndex === phrase.length) {
         deleting = true;
-        setTimeout(tick, 5000);
+        setTimeout(tick, 3500);
         return;
       }
     } else {

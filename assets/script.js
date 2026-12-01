@@ -1,3 +1,31 @@
+// --- Dark / light theme toggle ---
+(function themeToggle() {
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  const root = document.documentElement;
+
+  function apply(theme, persist) {
+    if (theme === 'light') {
+      root.setAttribute('data-theme', 'light');
+    } else {
+      root.removeAttribute('data-theme');
+    }
+    btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+    btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+    if (persist) {
+      try { localStorage.setItem('theme', theme); } catch (e) {}
+    }
+    window.dispatchEvent(new CustomEvent('themechange', { detail: theme }));
+  }
+
+  apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark', false);
+
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    apply(next, true);
+  });
+})();
+
 // --- Typewriter hero tagline ---
 const phrases = [
   "a biography reader.",
@@ -299,6 +327,10 @@ function rewardBurst(card, x, y) {
   const LINK_DIST = 130;
   const MOUSE_DIST = 160;
   let mouse = { x: -9999, y: -9999 };
+  let particleRGB = document.documentElement.getAttribute('data-theme') === 'light' ? '28, 26, 23' : '244, 237, 225';
+  window.addEventListener('themechange', (e) => {
+    particleRGB = e.detail === 'light' ? '28, 26, 23' : '244, 237, 225';
+  });
 
   function resize() {
     w = canvas.width = window.innerWidth;
@@ -327,7 +359,7 @@ function rewardBurst(card, x, y) {
         const dy = particles[i].y - particles[j].y;
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < LINK_DIST) {
-          ctx.strokeStyle = `rgba(244, 237, 225, ${0.12 * (1 - dist / LINK_DIST)})`;
+          ctx.strokeStyle = `rgba(${particleRGB}, ${0.12 * (1 - dist / LINK_DIST)})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(particles[i].x, particles[i].y);
@@ -346,7 +378,7 @@ function rewardBurst(card, x, y) {
         ctx.lineTo(mouse.x, mouse.y);
         ctx.stroke();
       }
-      ctx.fillStyle = 'rgba(244, 237, 225, 0.5)';
+      ctx.fillStyle = `rgba(${particleRGB}, 0.5)`;
       ctx.beginPath();
       ctx.arc(particles[i].x, particles[i].y, 1.6, 0, Math.PI * 2);
       ctx.fill();

@@ -912,3 +912,142 @@ body.nav-menu-open { overflow: hidden; }
 }
 
 .footer-dot { color: var(--lime); }
+
+/* ---------- print ---------- */
+
+.print-tagline { display: none; }
+
+@media print {
+  @page { margin: 0.6in; }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html, body {
+    background: #fff !important;
+    color: #161513 !important;
+    font-size: 11pt;
+  }
+
+  .grain,
+  #net-canvas,
+  .progress-bar,
+  .cursor-dot,
+  .cursor-ring,
+  .nav,
+  .nav-mobile-menu,
+  .scroll-cue,
+  .hero-photo-ring,
+  .hero-photo-tag,
+  .hero-actions,
+  .rail-card-front,
+  .rail-flip-hint,
+  .rail-flip-label,
+  .rail-icon-fallback,
+  .timeline-dot,
+  .timeline-line,
+  .timeline-now,
+  .section-sub,
+  .footer-dot,
+  .tw-cursor,
+  #typewriter {
+    display: none !important;
+  }
+
+  .print-tagline { display: inline !important; }
+
+  a { text-decoration: underline; }
+
+  .hero {
+    min-height: auto;
+    padding: 0 0 1rem;
+  }
+
+  .hero-grid { display: block; }
+
+  .hero-photo {
+    float: right;
+    width: 110px;
+    margin: 0 0 1rem 1rem;
+  }
+
+  .hero-photo-frame { width: 110px; height: 110px; }
+
+  .eyebrow, .section-title, .hero-title .line, .contact-title, .timeline-body h3, .rail-card h3 {
+    color: #161513 !important;
+  }
+
+  .hero-title .line { font-size: 28pt; }
+  .eyebrow { font-size: 10pt; }
+  .hero-lede, .hero-lede * { font-size: 10.5pt; color: #292723 !important; }
+
+  .section { padding: 1rem 0; }
+  .section-head { margin-bottom: 0.75rem; }
+  .section-title { font-size: 16pt; margin-bottom: 0.3rem; }
+
+  .rail-grid {
+    display: block !important;
+  }
+
+  .rail-card {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 0 0.6rem;
+    height: auto !important;
+    page-break-inside: avoid;
+  }
+
+  .rail-card-inner { transform: none !important; height: auto !important; }
+
+  .rail-card-face {
+    position: static !important;
+    transform: none !important;
+    backface-visibility: visible !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  .rail-card-inner .rail-card-back { display: block !important; }
+
+  .rail-tag { font-size: 8pt; color: #0d3b57 !important; }
+  .rail-card h3 { font-size: 11pt; margin: 0.1rem 0; }
+  .rail-card p { font-size: 9.5pt; color: #333 !important; }
+
+  .timeline { padding-left: 0; }
+
+  .timeline-item {
+    padding-bottom: 0.65rem;
+    page-break-inside: avoid;
+  }
+
+  .timeline-date { font-size: 8.5pt; color: #0d3b57 !important; }
+  .timeline-body h3 { font-size: 11pt; }
+  .timeline-body p { font-size: 9.5pt; color: #333 !important; }
+  .timeline-link { font-size: 9pt; color: #0d3b57 !important; }
+
+  .contact-section { text-align: left; align-items: flex-start; }
+  .contact-title { font-size: 18pt; }
+
+  .contact-links {
+    flex-direction: column;
+    gap: 0.3rem;
+    align-items: flex-start;
+  }
+
+  .contact-links .btn {
+    border: none !important;
+    background: none !important;
+    color: #0d3b57 !important;
+    padding: 0;
+    border-radius: 0;
+    font-size: 10pt;
+  }
+
+  .footer { justify-content: flex-start; padding: 1.5rem 0 0; font-size: 8pt; }
+}

@@ -43,8 +43,8 @@
 <nav class="nav" id="nav">
   <a href="#top" class="nav-mark">Leo Schwartz</a>
   <div class="nav-links">
-    <a href="#beyond" class="wiggle-link">Interests</a>
     <a href="#timeline" class="wiggle-link">Timeline</a>
+    <a href="#beyond" class="wiggle-link">Interests</a>
     <a href="#contact" class="wiggle-link nav-cta">Contact</a>
     <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode" aria-pressed="false">
       <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -57,8 +57,8 @@
 </nav>
 
 <div class="nav-mobile-menu" id="nav-mobile-menu">
-  <a href="#beyond" class="wiggle-link">Interests</a>
   <a href="#timeline" class="wiggle-link">Timeline</a>
+  <a href="#beyond" class="wiggle-link">Interests</a>
   <a href="#contact" class="wiggle-link nav-cta">Contact</a>
 </div>
 
@@ -74,8 +74,8 @@
         industry, and spend the rest of my time as
         <span id="typewriter" class="typewriter"></span><span class="tw-cursor">|</span><span class="print-tagline">a biography reader, mountain biker, and Eagles fan.</span></p>
       <div class="hero-actions">
-        <a href="#beyond" class="btn btn-line wiggle-link">See my interests</a>
-        <a href="#timeline" class="btn btn-fill wiggle-link">See my experiences</a>
+        <a href="#timeline" class="btn btn-line wiggle-link">See my experiences</a>
+        <a href="#beyond" class="btn btn-fill wiggle-link">See my interests</a>
       </div>
     </div>
     <div class="hero-photo" id="hero-photo-wrap">
@@ -86,13 +86,92 @@
       <span class="hero-photo-tag">Syracuse, NY</span>
     </div>
   </div>
-  <a href="#beyond" class="scroll-cue">
+  <a href="#timeline" class="scroll-cue">
     <span class="scroll-cue-text">Scroll</span>
     <span class="scroll-cue-line"><span></span></span>
   </a>
 </header>
 
 <main>
+
+  <section id="timeline" class="section timeline-section">
+    <div class="section-head">
+      <p class="eyebrow">Track record</p>
+      <h2 class="section-title">My journey</h2>
+    </div>
+
+    <div class="timeline" id="timeline-list">
+      <div class="timeline-line" aria-hidden="true"><span class="timeline-line-fill" id="timeline-fill"></span></div>
+      <div class="timeline-now" aria-hidden="true"><span>Now</span></div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><img src="assets/logos/whitman.png" alt="" class="timeline-logo"></div>
+        <div class="timeline-date">2026</div>
+        <div class="timeline-body">
+          <h3>Honors Thesis · Whitman School</h3>
+          <p>Wrote my Renée Crown Honors capstone on how AI, modular construction and mass timber,
+            and new asset classes like battery storage and data centers are reshaping commercial
+            real estate.</p>
+          <a href="assets/Leo-Schwartz-Honors-Thesis.pdf" class="timeline-link wiggle-link" download>Download thesis</a>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><img src="assets/logos/bhi.png" alt="" class="timeline-logo"></div>
+        <div class="timeline-date">2026</div>
+        <div class="timeline-body">
+          <h3>Summer Analyst · BHI</h3>
+          <p>$800M+ in credit analyzed; pitched an AI-adoption plan straight to the CIO.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><img src="assets/logos/aptitude.png" alt="" class="timeline-logo"></div>
+        <div class="timeline-date">2025</div>
+        <div class="timeline-body">
+          <h3>Summer Analyst · Aptitude Development</h3>
+          <p>Rotated through different departments and supported analysts across the team.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><img src="assets/logos/tamid.png" alt="" class="timeline-logo"></div>
+        <div class="timeline-date">2024 – Present</div>
+        <div class="timeline-body">
+          <h3>Co-Founder, TAMID @ Syracuse</h3>
+          <p>Built a chapter from zero — 70+ interviews.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><img src="assets/logos/needle-point.png" alt="" class="timeline-logo"></div>
+        <div class="timeline-date">2024</div>
+        <div class="timeline-body">
+          <h3>Summer Intern · Needle Point Homes</h3>
+          <p>Acquisition, development &amp; leasing across 11 properties.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><img src="assets/logos/athlete-group.png" alt="" class="timeline-logo"></div>
+        <div class="timeline-date">2024</div>
+        <div class="timeline-body">
+          <h3>Summer Intern · The Athlete Group</h3>
+          <p>Built investor decks and analyzed NIL partnership trends.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><img src="assets/logos/whitman.png" alt="" class="timeline-logo"></div>
+        <div class="timeline-date">Syracuse '26</div>
+        <div class="timeline-body">
+          <h3>Finance &amp; Real Estate, Whitman School</h3>
+          <p>Where this all started.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
 
   <section id="beyond" class="section beyond-section">
     <div class="section-head">
@@ -231,85 +310,6 @@
             </div>
           </div>
         </article>
-
-    </div>
-  </section>
-
-  <section id="timeline" class="section timeline-section">
-    <div class="section-head">
-      <p class="eyebrow">Track record</p>
-      <h2 class="section-title">My journey</h2>
-    </div>
-
-    <div class="timeline" id="timeline-list">
-      <div class="timeline-line" aria-hidden="true"><span class="timeline-line-fill" id="timeline-fill"></span></div>
-      <div class="timeline-now" aria-hidden="true"><span>Now</span></div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"><img src="assets/logos/whitman.png" alt="" class="timeline-logo"></div>
-        <div class="timeline-date">2026</div>
-        <div class="timeline-body">
-          <h3>Honors Thesis · Whitman School</h3>
-          <p>Wrote my Renée Crown Honors capstone on how AI, modular construction and mass timber,
-            and new asset classes like battery storage and data centers are reshaping commercial
-            real estate.</p>
-          <a href="assets/Leo-Schwartz-Honors-Thesis.pdf" class="timeline-link wiggle-link" download>Download thesis</a>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"><img src="assets/logos/bhi.png" alt="" class="timeline-logo"></div>
-        <div class="timeline-date">2026</div>
-        <div class="timeline-body">
-          <h3>Summer Analyst · BHI</h3>
-          <p>$800M+ in credit analyzed; pitched an AI-adoption plan straight to the CIO.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"><img src="assets/logos/aptitude.png" alt="" class="timeline-logo"></div>
-        <div class="timeline-date">2025</div>
-        <div class="timeline-body">
-          <h3>Summer Analyst · Aptitude Development</h3>
-          <p>Rotated through different departments and supported analysts across the team.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"><img src="assets/logos/tamid.png" alt="" class="timeline-logo"></div>
-        <div class="timeline-date">2024 – Present</div>
-        <div class="timeline-body">
-          <h3>Co-Founder, TAMID @ Syracuse</h3>
-          <p>Built a chapter from zero — 70+ interviews.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"><img src="assets/logos/needle-point.png" alt="" class="timeline-logo"></div>
-        <div class="timeline-date">2024</div>
-        <div class="timeline-body">
-          <h3>Summer Intern · Needle Point Homes</h3>
-          <p>Acquisition, development &amp; leasing across 11 properties.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"><img src="assets/logos/athlete-group.png" alt="" class="timeline-logo"></div>
-        <div class="timeline-date">2024</div>
-        <div class="timeline-body">
-          <h3>Summer Intern · The Athlete Group</h3>
-          <p>Built investor decks and analyzed NIL partnership trends.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"><img src="assets/logos/whitman.png" alt="" class="timeline-logo"></div>
-        <div class="timeline-date">Syracuse '26</div>
-        <div class="timeline-body">
-          <h3>Finance &amp; Real Estate, Whitman School</h3>
-          <p>Where this all started.</p>
-        </div>
-      </div>
 
     </div>
   </section>

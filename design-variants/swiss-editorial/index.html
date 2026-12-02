@@ -5,10 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leo Schwartz — Finance &amp; Real Estate</title>
 <meta name="description" content="Leo Schwartz — Finance &amp; Real Estate, Syracuse '26. Journey, interests, and contact.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Leo Schwartz">
+<meta property="og:description" content="Click here to see my website!">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Leo Schwartz">
+<meta name="twitter:description" content="Click here to see my website!">
+<meta name="twitter:image" content="assets/og-image.jpg">
+<meta name="theme-color" content="#FAFAF8" id="theme-color-meta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23111111'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-weight='700' font-size='58' fill='%23D7261E' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/leo-photo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('swiss-theme');
+      if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
 
@@ -22,7 +43,20 @@
       <a href="#beyond"><span class="nav-num">02</span> Interests</a>
       <a href="#contact"><span class="nav-num">03</span> Contact</a>
     </nav>
+    <div class="header-controls">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="theme-toggle-track"><span class="theme-toggle-label theme-toggle-label--light">Light</span><span class="theme-toggle-label theme-toggle-label--dark">Dark</span></span>
+      </button>
+      <button type="button" id="nav-burger" class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Primary mobile">
+    <a href="#timeline"><span class="nav-num">01</span> Journey</a>
+    <a href="#beyond"><span class="nav-num">02</span> Interests</a>
+    <a href="#contact"><span class="nav-num">03</span> Contact</a>
+  </nav>
 </header>
 
 <main id="main">
@@ -150,58 +184,112 @@
 
     <div class="interest-grid">
 
-      <article class="interest-card" data-animate>
-        <figure class="interest-photo">
-          <img src="assets/photos/reading.jpg" alt="Stack of biography books">
-        </figure>
-        <p class="interest-tag">Books</p>
-        <h3 class="interest-title">Reading Biographies</h3>
-        <p class="interest-desc">I read a biography most months — favorites so far have been Steve Jobs, the Wright Brothers, and LeBron James.</p>
+      <article class="interest-card" data-animate tabindex="0" role="button" aria-pressed="false">
+        <div class="interest-card-inner">
+          <div class="interest-face interest-face--front">
+            <figure class="interest-photo">
+              <img src="assets/photos/reading.jpg" alt="Stack of biography books">
+            </figure>
+            <p class="interest-tag">Books</p>
+            <h3 class="interest-title">Reading Biographies</h3>
+            <span class="flip-hint">Tap to flip →</span>
+          </div>
+          <div class="interest-face interest-face--back">
+            <p class="interest-tag">Books</p>
+            <h3 class="interest-title">Reading Biographies</h3>
+            <p class="interest-desc">I read a biography most months — favorites so far have been Steve Jobs, the Wright Brothers, and LeBron James.</p>
+          </div>
+        </div>
       </article>
 
-      <article class="interest-card" data-animate>
-        <figure class="interest-photo">
-          <img src="assets/photos/hiking.jpg" alt="Leo hiking outdoors">
-        </figure>
-        <p class="interest-tag">Outdoors</p>
-        <h3 class="interest-title">Hiking &amp; MTB</h3>
-        <p class="interest-desc">I've hiked all over New Jersey and New York, hiked the Blue Mountains during my semester abroad in Sydney, and I'm currently planning a trip to Acatenango in Guatemala — hiking to the peak of the active volcano with one of my friends.</p>
+      <article class="interest-card" data-animate tabindex="0" role="button" aria-pressed="false">
+        <div class="interest-card-inner">
+          <div class="interest-face interest-face--front">
+            <figure class="interest-photo">
+              <img src="assets/photos/hiking.jpg" alt="Leo hiking outdoors">
+            </figure>
+            <p class="interest-tag">Outdoors</p>
+            <h3 class="interest-title">Hiking &amp; MTB</h3>
+            <span class="flip-hint">Tap to flip →</span>
+          </div>
+          <div class="interest-face interest-face--back">
+            <p class="interest-tag">Outdoors</p>
+            <h3 class="interest-title">Hiking &amp; MTB</h3>
+            <p class="interest-desc">I've hiked all over New Jersey and New York, hiked the Blue Mountains during my semester abroad in Sydney, and I'm currently planning a trip to Acatenango in Guatemala — hiking to the peak of the active volcano with one of my friends.</p>
+          </div>
+        </div>
       </article>
 
-      <article class="interest-card" data-animate>
-        <figure class="interest-photo">
-          <img src="assets/photos/skiing.jpg" alt="Leo skiing down a mountain">
-        </figure>
-        <p class="interest-tag">Winter</p>
-        <h3 class="interest-title">Skiing</h3>
-        <p class="interest-desc">I've skied in Colorado, Montana, New York, and Utah. I love skiing with family and friends, and planning ski trips together.</p>
+      <article class="interest-card" data-animate tabindex="0" role="button" aria-pressed="false">
+        <div class="interest-card-inner">
+          <div class="interest-face interest-face--front">
+            <figure class="interest-photo">
+              <img src="assets/photos/skiing.jpg" alt="Leo skiing down a mountain">
+            </figure>
+            <p class="interest-tag">Winter</p>
+            <h3 class="interest-title">Skiing</h3>
+            <span class="flip-hint">Tap to flip →</span>
+          </div>
+          <div class="interest-face interest-face--back">
+            <p class="interest-tag">Winter</p>
+            <h3 class="interest-title">Skiing</h3>
+            <p class="interest-desc">I've skied in Colorado, Montana, New York, and Utah. I love skiing with family and friends, and planning ski trips together.</p>
+          </div>
+        </div>
       </article>
 
-      <article class="interest-card" data-animate>
-        <figure class="interest-photo">
-          <img src="assets/photos/lifting.jpg" alt="Leo weight training">
-        </figure>
-        <p class="interest-tag">Fitness</p>
-        <h3 class="interest-title">Weight Training</h3>
-        <p class="interest-desc">I weight train 4–5 days a week, sticking to a strict plan I've had since sophomore year of high school. Here, I'm training to be able to do 35 pull-ups in a row.</p>
+      <article class="interest-card" data-animate tabindex="0" role="button" aria-pressed="false">
+        <div class="interest-card-inner">
+          <div class="interest-face interest-face--front">
+            <figure class="interest-photo">
+              <img src="assets/photos/lifting.jpg" alt="Leo weight training">
+            </figure>
+            <p class="interest-tag">Fitness</p>
+            <h3 class="interest-title">Weight Training</h3>
+            <span class="flip-hint">Tap to flip →</span>
+          </div>
+          <div class="interest-face interest-face--back">
+            <p class="interest-tag">Fitness</p>
+            <h3 class="interest-title">Weight Training</h3>
+            <p class="interest-desc">I weight train 4–5 days a week, sticking to a strict plan I've had since sophomore year of high school. Here, I'm training to be able to do 35 pull-ups in a row.</p>
+          </div>
+        </div>
       </article>
 
-      <article class="interest-card" data-animate>
-        <figure class="interest-photo">
-          <img src="assets/photos/eagles.jpg" alt="Leo at an Eagles football game">
-        </figure>
-        <p class="interest-tag">Football</p>
-        <h3 class="interest-title">Eagles Football</h3>
-        <p class="interest-desc">I love going to games, and once got to meet one of my favorite former players, Brandon Graham, with my brother. Even at 6'4", he still made me feel short.</p>
+      <article class="interest-card" data-animate tabindex="0" role="button" aria-pressed="false">
+        <div class="interest-card-inner">
+          <div class="interest-face interest-face--front">
+            <figure class="interest-photo">
+              <img src="assets/photos/eagles.jpg" alt="Leo at an Eagles football game">
+            </figure>
+            <p class="interest-tag">Football</p>
+            <h3 class="interest-title">Eagles Football</h3>
+            <span class="flip-hint">Tap to flip →</span>
+          </div>
+          <div class="interest-face interest-face--back">
+            <p class="interest-tag">Football</p>
+            <h3 class="interest-title">Eagles Football</h3>
+            <p class="interest-desc">I love going to games, and once got to meet one of my favorite former players, Brandon Graham, with my brother. Even at 6'4", he still made me feel short.</p>
+          </div>
+        </div>
       </article>
 
-      <article class="interest-card" data-animate>
-        <figure class="interest-photo">
-          <img src="assets/photos/giving-back.jpg" alt="Leo volunteering at a philanthropy event">
-        </figure>
-        <p class="interest-tag">Philanthropy</p>
-        <h3 class="interest-title">Giving Back</h3>
-        <p class="interest-desc">Organized a 5K and a philanthropy flag football game that together raised $14K+ for Children's Miracle Network, fundraised for TAMID, volunteer at the Community FoodBank of NJ in Hillside, and mentored 20 students into Whitman as a Peer Mentor.</p>
+      <article class="interest-card" data-animate tabindex="0" role="button" aria-pressed="false">
+        <div class="interest-card-inner">
+          <div class="interest-face interest-face--front">
+            <figure class="interest-photo">
+              <img src="assets/photos/giving-back.jpg" alt="Leo volunteering at a philanthropy event">
+            </figure>
+            <p class="interest-tag">Philanthropy</p>
+            <h3 class="interest-title">Giving Back</h3>
+            <span class="flip-hint">Tap to flip →</span>
+          </div>
+          <div class="interest-face interest-face--back">
+            <p class="interest-tag">Philanthropy</p>
+            <h3 class="interest-title">Giving Back</h3>
+            <p class="interest-desc">Organized a 5K and a philanthropy flag football game that together raised $14K+ for Children's Miracle Network, fundraised for TAMID, volunteer at the Community FoodBank of NJ in Hillside, and mentored 20 students into Whitman as a Peer Mentor.</p>
+          </div>
+        </div>
       </article>
 
     </div>

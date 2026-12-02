@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leo Schwartz // terminal</title>
+<meta name="description" content="Leo Schwartz — Finance &amp; Real Estate, Syracuse '26. Portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a href="#hero" class="logo">leo@syracuse<span class="colon">:</span>~$<span class="cursor cursor--sm">_</span></a>
+    <nav class="menu" aria-label="Primary">
+      <a href="#hero">[ whoami ]</a>
+      <a href="#timeline">[ journey ]</a>
+      <a href="#beyond">[ interests ]</a>
+      <a href="#contact">[ contact ]</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============== HERO ============== -->
+  <section id="hero" class="hero">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <p class="tagline">[ 01 ] // identity.log</p>
+        <p class="eyebrow">Finance &amp; Real Estate — Syracuse '26</p>
+        <h1 class="hero__name">Leo Schwartz<span class="cursor">_</span></h1>
+        <div class="ascii-divider" aria-hidden="true">================================================================</div>
+        <p class="lede">
+          <span class="prompt-inline">leo@syracuse:~$</span> whoami<br>
+          Hi — I've been on a 4-year journey immersing myself in the real estate industry, and spend the rest of my time as
+          <span class="rotator">
+            <span id="rotating-text"></span><span class="cursor cursor--inline" aria-hidden="true">|</span>
+          </span>
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="#timeline">[ SEE_MY_EXPERIENCES ]</a>
+          <a class="btn btn--ghost" href="#beyond">[ SEE_MY_INTERESTS ]</a>
+        </div>
+      </div>
+
+      <div class="hero__photo">
+        <div class="term-window">
+          <div class="term-window__bar">
+            <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+            <span class="term-window__title">leo_photo.jpg</span>
+          </div>
+          <div class="term-window__body">
+            <img src="assets/leo-photo.jpg" alt="Portrait of Leo Schwartz">
+          </div>
+          <div class="term-window__caption">&gt; location: <span class="accent">Syracuse, NY</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== JOURNEY / TIMELINE ============== -->
+  <section id="timeline" class="section">
+    <div class="container">
+      <p class="tagline">[ 02 ] // track_record</p>
+      <h2 class="heading">$ cat journey.log</h2>
+      <div class="ascii-divider" aria-hidden="true">================================================================</div>
+
+      <ol class="timeline">
+
+        <li class="timeline__item">
+          <div class="timeline__idx">[ 01 ]</div>
+          <div class="timeline__logo"><img src="assets/logos/whitman.png" alt="Whitman School logo"></div>
+          <div class="timeline__content">
+            <p class="timeline__date">2026</p>
+            <h3 class="timeline__title">Honors Thesis &middot; Whitman School</h3>
+            <p class="timeline__desc">Wrote my Ren&eacute;e Crown Honors capstone on how AI, modular construction and mass timber, and new asset classes like battery storage and data centers are reshaping commercial real estate.</p>
+            <a class="timeline__link" href="assets/Leo-Schwartz-Honors-Thesis.pdf" target="_blank" rel="noopener noreferrer">[ Download thesis ]</a>
+          </div>
+        </li>
+
+        <li class="timeline__item">
+          <div class="timeline__idx">[ 02 ]</div>
+          <div class="timeline__logo"><img src="assets/logos/bhi.png" alt="BHI logo"></div>
+          <div class="timeline__content">
+            <p class="timeline__date">2026</p>
+            <h3 class="timeline__title">Summer Analyst &middot; BHI</h3>
+            <p class="timeline__desc">$800M+ in credit analyzed; pitched an AI-adoption plan straight to the CIO.</p>
+          </div>
+        </li>
+
+        <li class="timeline__item">
+          <div class="timeline__idx">[ 03 ]</div>
+          <div class="timeline__logo"><img src="assets/logos/aptitude.png" alt="Aptitude Development logo"></div>
+          <div class="timeline__content">
+            <p class="timeline__date">2025</p>
+            <h3 class="timeline__title">Summer Analyst &middot; Aptitude Development</h3>
+            <p class="timeline__desc">Rotated through different departments and supported analysts across the team.</p>
+          </div>
+        </li>
+
+        <li class="timeline__item">
+          <div class="timeline__idx">[ 04 ]</div>
+          <div class="timeline__logo"><img src="assets/logos/tamid.png" alt="TAMID logo"></div>
+          <div class="timeline__content">
+            <p class="timeline__date">2024 &ndash; Present</p>
+            <h3 class="timeline__title">Co-Founder, TAMID @ Syracuse</h3>
+            <p class="timeline__desc">Built a chapter from zero — 70+ interviews.</p>
+          </div>
+        </li>
+
+        <li class="timeline__item">
+          <div class="timeline__idx">[ 05 ]</div>
+          <div class="timeline__logo"><img src="assets/logos/needle-point.png" alt="Needle Point Homes logo"></div>
+          <div class="timeline__content">
+            <p class="timeline__date">2024</p>
+            <h3 class="timeline__title">Summer Intern &middot; Needle Point Homes</h3>
+            <p class="timeline__desc">Acquisition, development &amp; leasing across 11 properties.</p>
+          </div>
+        </li>
+
+        <li class="timeline__item">
+          <div class="timeline__idx">[ 06 ]</div>
+          <div class="timeline__logo"><img src="assets/logos/athlete-group.png" alt="The Athlete Group logo"></div>
+          <div class="timeline__content">
+            <p class="timeline__date">2024</p>
+            <h3 class="timeline__title">Summer Intern &middot; The Athlete Group</h3>
+            <p class="timeline__desc">Built investor decks and analyzed NIL partnership trends.</p>
+          </div>
+        </li>
+
+        <li class="timeline__item">
+          <div class="timeline__idx">[ 07 ]</div>
+          <div class="timeline__logo"><img src="assets/logos/whitman.png" alt="Whitman School logo"></div>
+          <div class="timeline__content">
+            <p class="timeline__date">Syracuse '26</p>
+            <h3 class="timeline__title">Finance &amp; Real Estate, Whitman School</h3>
+            <p class="timeline__desc">Where this all started.</p>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============== INTERESTS ============== -->
+  <section id="beyond" class="section">
+    <div class="container">
+      <p class="tagline">[ 03 ] // off_the_clock</p>
+      <h2 class="heading">&gt; ls interests/</h2>
+      <p class="subcopy">The r&eacute;sum&eacute; covers what I've worked on. Here's what I'm like when I'm not working or in school.</p>
+      <div class="ascii-divider" aria-hidden="true">================================================================</div>
+
+      <div class="grid-cards">
+
+        <article class="card">
+          <div class="term-window term-window--sm">
+            <div class="term-window__bar">
+              <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+              <span class="term-window__title">reading.jpg</span>
+            </div>
+            <div class="term-window__body">
+              <img src="assets/photos/reading.jpg" alt="Leo Schwartz reading">
+            </div>
+          </div>
+          <p class="card__tag">[ Books ]</p>
+          <h3 class="card__title">Reading Biographies</h3>
+          <p class="card__desc">I read a biography most months — favorites so far have been Steve Jobs, the Wright Brothers, and LeBron James.</p>
+        </article>
+
+        <article class="card">
+          <div class="term-window term-window--sm">
+            <div class="term-window__bar">
+              <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+              <span class="term-window__title">hiking.jpg</span>
+            </div>
+            <div class="term-window__body">
+              <img src="assets/photos/hiking.jpg" alt="Leo Schwartz hiking">
+            </div>
+          </div>
+          <p class="card__tag">[ Outdoors ]</p>
+          <h3 class="card__title">Hiking &amp; MTB</h3>
+          <p class="card__desc">I've hiked all over New Jersey and New York, hiked the Blue Mountains during my semester abroad in Sydney, and I'm currently planning a trip to Acatenango in Guatemala — hiking to the peak of the active volcano with one of my friends.</p>
+        </article>
+
+        <article class="card">
+          <div class="term-window term-window--sm">
+            <div class="term-window__bar">
+              <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+              <span class="term-window__title">skiing.jpg</span>
+            </div>
+            <div class="term-window__body">
+              <img src="assets/photos/skiing.jpg" alt="Leo Schwartz skiing">
+            </div>
+          </div>
+          <p class="card__tag">[ Winter ]</p>
+          <h3 class="card__title">Skiing</h3>
+          <p class="card__desc">I've skied in Colorado, Montana, New York, and Utah. I love skiing with family and friends, and planning ski trips together.</p>
+        </article>
+
+        <article class="card">
+          <div class="term-window term-window--sm">
+            <div class="term-window__bar">
+              <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+              <span class="term-window__title">lifting.jpg</span>
+            </div>
+            <div class="term-window__body">
+              <img src="assets/photos/lifting.jpg" alt="Leo Schwartz weight training">
+            </div>
+          </div>
+          <p class="card__tag">[ Fitness ]</p>
+          <h3 class="card__title">Weight Training</h3>
+          <p class="card__desc">I weight train 4&ndash;5 days a week, sticking to a strict plan I've had since sophomore year of high school. Here, I'm training to be able to do 35 pull-ups in a row.</p>
+        </article>
+
+        <article class="card">
+          <div class="term-window term-window--sm">
+            <div class="term-window__bar">
+              <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+              <span class="term-window__title">eagles.jpg</span>
+            </div>
+            <div class="term-window__body">
+              <img src="assets/photos/eagles.jpg" alt="Leo Schwartz at an Eagles game">
+            </div>
+          </div>
+          <p class="card__tag">[ Football ]</p>
+          <h3 class="card__title">Eagles Football</h3>
+          <p class="card__desc">I love going to games, and once got to meet one of my favorite former players, Brandon Graham, with my brother. Even at 6'4&quot;, he still made me feel short.</p>
+        </article>
+
+        <article class="card">
+          <div class="term-window term-window--sm">
+            <div class="term-window__bar">
+              <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+              <span class="term-window__title">giving_back.jpg</span>
+            </div>
+            <div class="term-window__body">
+              <img src="assets/photos/giving-back.jpg" alt="Leo Schwartz volunteering">
+            </div>
+          </div>
+          <p class="card__tag">[ Philanthropy ]</p>
+          <h3 class="card__title">Giving Back</h3>
+          <p class="card__desc">Organized a 5K and a philanthropy flag football game that together raised $14K+ for Children's Miracle Network, fundraised for TAMID, volunteer at the Community FoodBank of NJ in Hillside, and mentored 20 students into Whitman as a Peer Mentor.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== CONTACT ============== -->
+  <section id="contact" class="section contact">
+    <div class="container">
+      <p class="tagline">[ 04 ] // say_hi</p>
+      <h2 class="heading">$ ./contact.sh</h2>
+      <div class="ascii-divider" aria-hidden="true">================================================================</div>
+      <div class="contact-row">
+        <a class="btn btn--lg" href="mailto:leojschwartz@gmail.com">[ EMAIL_ME ]</a>
+        <a class="btn btn--lg btn--ghost" href="https://www.linkedin.com/in/leojschwartz/" target="_blank" rel="noopener noreferrer">[ LINKEDIN ]</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="ascii-divider" aria-hidden="true">================================================================</div>
+    <p>Hand-built by Leo Schwartz — HTML, CSS, and a lot of JS. No template.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

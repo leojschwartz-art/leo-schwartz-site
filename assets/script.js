@@ -423,8 +423,9 @@ function rewardBurst(card, x, y) {
         }
       }
 
-      p.x += (tx - p.x) * 0.14;
-      p.y += (ty - p.y) * 0.14;
+      const ease = bursting ? 0.02 : 0.14;
+      p.x += (tx - p.x) * ease;
+      p.y += (ty - p.y) * ease;
       ctx.fillStyle = `rgba(${particleRGB}, 0.6)`;
       ctx.beginPath();
       ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
@@ -434,7 +435,7 @@ function rewardBurst(card, x, y) {
   }
 
   function burst() {
-    burstUntil = Date.now() + 1000;
+    burstUntil = Date.now() + 2800;
     points.forEach((p) => {
       const angle = Math.random() * Math.PI * 2;
       const dist = Math.max(w, h) * (0.9 + Math.random() * 0.9);

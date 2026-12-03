@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leo Schwartz</title>
+<meta name="description" content="Leo Schwartz — Finance & Real Estate, Syracuse '26. Mountain biker, mentor, lifelong Eagles fan.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://leojschwartz.github.io/">
+<meta property="og:title" content="Leo Schwartz">
+<meta property="og:description" content="Click here to see my website!">
+<meta property="og:image" content="https://leojschwartz.github.io/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Leo Schwartz">
+<meta name="twitter:description" content="Click here to see my website!">
+<meta name="twitter:image" content="https://leojschwartz.github.io/assets/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0a0c'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-style='italic' font-size='58' fill='%234fc3ff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/leo-photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Fraunces:ital,wght@1,400;1,500&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=18">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || 'dark';
+      if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<canvas id="net-canvas" aria-hidden="true"></canvas>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-mark">Leo Schwartz</a>
+  <div class="nav-links">
+    <a href="#timeline" class="wiggle-link">Timeline</a>
+    <a href="#beyond" class="wiggle-link">Interests</a>
+    <a href="#contact" class="wiggle-link nav-cta">Contact</a>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode" aria-pressed="false">
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <button type="button" id="nav-burger" class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-mobile-menu" id="nav-mobile-menu">
+  <a href="#timeline" class="wiggle-link">Timeline</a>
+  <a href="#beyond" class="wiggle-link">Interests</a>
+  <a href="#contact" class="wiggle-link nav-cta">Contact</a>
+</div>
+
+<header id="top" class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Finance &amp; Real Estate — Syracuse '26</p>
+      <h1 class="hero-title">
+        <span class="line line-cream">Leo</span>
+        <span class="line line-accent">Schwartz</span>
+      </h1>
+      <p class="hero-lede">Hi — I've been on a 4-year journey immersing myself in the real estate
+        industry, and spend the rest of my time as
+        <span id="typewriter" class="typewriter"></span><span class="tw-cursor">|</span><span class="print-tagline">a biography reader, mountain biker, and Eagles fan.</span></p>
+      <div class="hero-actions">
+        <a href="#timeline" class="btn btn-line wiggle-link">See my experiences</a>
+        <a href="#beyond" class="btn btn-fill wiggle-link">See my interests</a>
+      </div>
+    </div>
+    <div class="hero-photo" id="hero-photo-wrap">
+      <span class="hero-photo-ring" aria-hidden="true"></span>
+      <div class="hero-photo-frame" id="hero-photo-frame">
+        <img src="assets/leo-photo.jpg" alt="Leo Schwartz" id="hero-photo-img">
+      </div>
+      <span class="hero-photo-tag">Syracuse, NY</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="timeline" class="section timeline-section">
+    <div class="section-head">
+      <p class="eyebrow">Track record</p>
+      <h2 class="section-title">My journey</h2>
+    </div>
+
+    <div class="timeline" id="timeline-list">
+      <div class="timeline-line" aria-hidden="true"></div>
+      <div class="timeline-item">
+        <div class="timeline-dot"><img src="assets/logos/whitman.png" alt="" class="timeline-logo" loading="lazy" decoding="async"></div>
+        <div class="timeline-date">Dec 2026</div>
+        <div class="timeline-body">
+          <h3>Graduated · Whitman School</h3>
+          <p>Earned my B.S. in Finance &amp; Real Estate.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><img src="assets/logos/whitman.png" alt="" class="timeline-logo" loading="lazy" decoding="async"></div>
+        <div class="timeline-date">2026</div>
+        <div class="timeline-body">
+          <h3>Honors Thesis · Whitman School</h3>
+          <p>Wrote my Renée Crown Honors capstone on how AI, modular construction and mass timber,
+            and new asset classes like battery storage and data centers are reshaping commercial
+            real estate.</p>
+          <a href="assets/Leo-Schwartz-Honors-Thesis.pdf" class="timeline-link wiggle-link" download>Download thesis</a>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><img src="assets/logos/bhi.png" alt="" class="timeline-logo" loading="lazy" decoding="async"></div>
+        <div class="timeline-date">2026</div>
+        <div class="timeline-body">
+          <h3>Summer Analyst · BHI</h3>
+          <p>$800M+ in credit analyzed; pitched an AI-adoption plan straight to the CIO.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><img src="assets/logos/aptitude.png" alt="" class="timeline-logo" loading="lazy" decoding="async"></div>
+        <div class="timeline-date">2025</div>
+        <div class="timeline-body">
+          <h3>Summer Analyst · Aptitude Development</h3>
+          <p>Rotated through different departments and supported analysts across the team.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><img src="assets/logos/tamid.png" alt="" class="timeline-logo" loading="lazy" decoding="async"></div>
+        <div class="timeline-date">2024 – Present</div>
+        <div class="timeline-body">
+          <h3>Co-Founder, TAMID @ Syracuse</h3>
+          <p>Built a chapter from zero — 70+ interviews.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><img src="assets/logos/needle-point.png" alt="" class="timeline-logo" loading="lazy" decoding="async"></div>
+        <div class="timeline-date">2024</div>
+        <div class="timeline-body">
+          <h3>Summer Intern · Needle Point Homes</h3>
+          <p>Acquisition, development &amp; leasing across 11 properties.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><img src="assets/logos/athlete-group.png" alt="" class="timeline-logo" loading="lazy" decoding="async"></div>
+        <div class="timeline-date">2024</div>
+        <div class="timeline-body">
+          <h3>Summer Intern · The Athlete Group</h3>
+          <p>Built investor decks and analyzed NIL partnership trends.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><img src="assets/logos/whitman.png" alt="" class="timeline-logo" loading="lazy" decoding="async"></div>
+        <div class="timeline-date">Syracuse '26</div>
+        <div class="timeline-body">
+          <h3>Finance &amp; Real Estate, Whitman School</h3>
+          <p>Where this all started.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="beyond" class="section beyond-section">
+    <div class="section-head">
+      <p class="eyebrow">Off the clock</p>
+      <h2 class="section-title">My Interests</h2>
+      <p class="section-sub">The résumé covers what I've worked on. Here's what I'm like when I'm not
+        working or in school — click a card to flip it over.</p>
+    </div>
+
+    <div class="rail-grid" id="rail-grid">
+
+        <article class="rail-card" data-accent="orange">
+          <div class="rail-card-inner">
+            <div class="rail-card-face rail-card-front">
+              <div class="rail-photo">
+                <img src="assets/photos/reading.jpg" alt="Leo browsing books at the North Bondi Bookshelf in Sydney" class="rail-photo-img" loading="lazy" decoding="async">
+                <span class="rail-icon-fallback icon-book" aria-hidden="true"></span>
+              </div>
+              <span class="rail-tag">Books</span>
+              <h3>Reading Biographies</h3>
+              <span class="rail-flip-hint icon-flip" aria-hidden="true"></span>
+              <span class="rail-flip-label">Tap to flip</span>
+            </div>
+            <div class="rail-card-face rail-card-back">
+              <span class="rail-tag">Books</span>
+              <h3>Reading Biographies</h3>
+              <p>I read a biography most months — favorites so far have been Steve Jobs, the Wright
+                Brothers, and LeBron James.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="rail-card" data-accent="lime">
+          <div class="rail-card-inner">
+            <div class="rail-card-face rail-card-front">
+              <div class="rail-photo">
+                <img src="assets/photos/hiking.jpg" alt="Leo hiking in the Blue Mountains during his semester abroad in Sydney, Australia" class="rail-photo-img" loading="lazy" decoding="async">
+                <span class="rail-icon-fallback icon-mountain" aria-hidden="true"></span>
+              </div>
+              <span class="rail-tag">Outdoors</span>
+              <h3>Hiking &amp; MTB</h3>
+              <span class="rail-flip-hint icon-flip" aria-hidden="true"></span>
+              <span class="rail-flip-label">Tap to flip</span>
+            </div>
+            <div class="rail-card-face rail-card-back">
+              <span class="rail-tag">Outdoors</span>
+              <h3>Hiking &amp; MTB</h3>
+              <p>I've hiked all over New Jersey and New York, hiked the Blue Mountains during my
+                semester abroad in Sydney, and I'm currently planning a trip to Acatenango in
+                Guatemala — hiking to the peak of the active volcano with one of my friends.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="rail-card" data-accent="orange">
+          <div class="rail-card-inner">
+            <div class="rail-card-face rail-card-front">
+              <div class="rail-photo">
+                <img src="assets/photos/skiing.jpg" alt="Leo skiing" class="rail-photo-img" loading="lazy" decoding="async">
+                <span class="rail-icon-fallback icon-ski" aria-hidden="true"></span>
+              </div>
+              <span class="rail-tag">Winter</span>
+              <h3>Skiing</h3>
+              <span class="rail-flip-hint icon-flip" aria-hidden="true"></span>
+              <span class="rail-flip-label">Tap to flip</span>
+            </div>
+            <div class="rail-card-face rail-card-back">
+              <span class="rail-tag">Winter</span>
+              <h3>Skiing</h3>
+              <p>I've skied in Colorado, Montana, New York, and Utah. I love skiing with family and
+                friends, and planning ski trips together.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="rail-card" data-accent="lime">
+          <div class="rail-card-inner">
+            <div class="rail-card-face rail-card-front">
+              <div class="rail-photo">
+                <img src="assets/photos/lifting.jpg" alt="Leo training pull-ups at the gym" class="rail-photo-img rail-photo-img-top" loading="lazy" decoding="async">
+                <span class="rail-icon-fallback icon-dumbbell" aria-hidden="true"></span>
+              </div>
+              <span class="rail-tag">Fitness</span>
+              <h3>Weight Training</h3>
+              <span class="rail-flip-hint icon-flip" aria-hidden="true"></span>
+              <span class="rail-flip-label">Tap to flip</span>
+            </div>
+            <div class="rail-card-face rail-card-back">
+              <span class="rail-tag">Fitness</span>
+              <h3>Weight Training</h3>
+              <p>I weight train 4–5 days a week, sticking to a strict plan I've had since sophomore
+                year of high school. Here, I'm training to be able to do 35 pull-ups in a row.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="rail-card" data-accent="orange">
+          <div class="rail-card-inner">
+            <div class="rail-card-face rail-card-front">
+              <div class="rail-photo">
+                <img src="assets/photos/eagles.jpg" alt="Leo with former Eagles player Brandon Graham" class="rail-photo-img rail-photo-img-eagles" loading="lazy" decoding="async">
+                <span class="rail-icon-fallback icon-football" aria-hidden="true"></span>
+              </div>
+              <span class="rail-tag">Football</span>
+              <h3>Eagles Football</h3>
+              <span class="rail-flip-hint icon-flip" aria-hidden="true"></span>
+              <span class="rail-flip-label">Tap to flip</span>
+            </div>
+            <div class="rail-card-face rail-card-back">
+              <span class="rail-tag">Football</span>
+              <h3>Eagles Football</h3>
+              <p>I love going to games, and once got to meet one of my favorite former players,
+                Brandon Graham, with my brother. Even at 6'4", he still made me feel short.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="rail-card" data-accent="lime">
+          <div class="rail-card-inner">
+            <div class="rail-card-face rail-card-front">
+              <div class="rail-photo">
+                <img src="assets/photos/giving-back.jpg" alt="A philanthropy flag football game Leo organized to raise money for Children's Miracle Network" class="rail-photo-img" loading="lazy" decoding="async">
+                <span class="rail-icon-fallback icon-heart" aria-hidden="true"></span>
+              </div>
+              <span class="rail-tag">Philanthropy</span>
+              <h3>Giving Back</h3>
+              <span class="rail-flip-hint icon-flip" aria-hidden="true"></span>
+              <span class="rail-flip-label">Tap to flip</span>
+            </div>
+            <div class="rail-card-face rail-card-back">
+              <span class="rail-tag">Philanthropy</span>
+              <h3>Giving Back</h3>
+              <p>Organized a 5K and a philanthropy flag football game that together raised $14K+ for
+                Children's Miracle Network, fundraised for TAMID, volunteer at the Community
+                FoodBank of NJ in Hillside, and mentored 20 students into Whitman as a Peer Mentor.</p>
+            </div>
+          </div>
+        </article>
+
+    </div>
+  </section>
+
+  <section id="contact" class="section contact-section">
+    <h2 class="contact-title">Contact</h2>
+    <div class="contact-links">
+      <span class="copy-wrap">
+        <button type="button" class="btn btn-fill wiggle-link" id="email-copy" data-email="leojschwartz@gmail.com">leojschwartz@gmail.com</button>
+        <span class="copy-feedback" id="copy-feedback" aria-live="polite">Copied!</span>
+      </span>
+      <a href="#" id="linkedin-link" class="btn btn-line wiggle-link">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>Hand-built by Leo Schwartz</span>
+  <span class="footer-dot">—</span>
+  <span>HTML, CSS, and a lot of JS. No template.</span>
+  <button type="button" class="footer-egg" id="footer-egg" aria-label="?">•</button>
+</footer>
+
+<script src="assets/script.js?v=16"></script>
+</body>
+</html>

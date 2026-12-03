@@ -38,7 +38,6 @@ html[data-theme="light"] {
 }
 
 html[data-theme="light"] .section-title,
-html[data-theme="light"] .contact-title,
 html[data-theme="light"] .line-cream {
   color: var(--heading-ink);
 }
@@ -802,11 +801,12 @@ html[data-theme="light"] .rail-card { --pulse-color: #1c1a17; }
 
 .contact-title {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(3rem, 9vw, 6rem);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--cream-dim);
   text-transform: uppercase;
-  letter-spacing: -0.02em;
-  margin: 0 0 2.4rem;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.8rem;
 }
 
 .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }

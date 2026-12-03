@@ -377,10 +377,10 @@ function rewardBurst(card, x, y) {
   let mouse = { x: -9999, y: -9999 };
   let burstUntil = 0;
   let particleRGB = document.documentElement.getAttribute('data-theme') === 'light' ? '28, 26, 23' : '244, 237, 225';
-  let lineRGB = document.documentElement.getAttribute('data-theme') === 'light' ? '28, 26, 23' : '46, 159, 220';
+  let lineRGB = document.documentElement.getAttribute('data-theme') === 'light' ? '110, 130, 150' : '46, 159, 220';
   window.addEventListener('themechange', (e) => {
     particleRGB = e.detail === 'light' ? '28, 26, 23' : '244, 237, 225';
-    lineRGB = e.detail === 'light' ? '28, 26, 23' : '46, 159, 220';
+    lineRGB = e.detail === 'light' ? '110, 130, 150' : '46, 159, 220';
   });
 
   function resize() {

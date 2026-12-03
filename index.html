@@ -323,7 +323,10 @@
   <section id="contact" class="section contact-section">
     <h2 class="contact-title">Contact</h2>
     <div class="contact-links">
-      <a href="mailto:leojschwartz@gmail.com" class="btn btn-fill wiggle-link">Email me</a>
+      <span class="copy-wrap">
+        <button type="button" class="btn btn-fill wiggle-link" id="email-copy" data-email="leojschwartz@gmail.com">leojschwartz@gmail.com</button>
+        <span class="copy-feedback" id="copy-feedback" aria-live="polite">Copied!</span>
+      </span>
       <a href="#" id="linkedin-link" class="btn btn-line wiggle-link">LinkedIn</a>
     </div>
   </section>
@@ -334,6 +337,7 @@
   <span>Hand-built by Leo Schwartz</span>
   <span class="footer-dot">—</span>
   <span>HTML, CSS, and a lot of JS. No template.</span>
+  <button type="button" class="footer-egg" id="footer-egg" aria-label="?">•</button>
 </footer>
 
 <script src="assets/script.js?v=15"></script>

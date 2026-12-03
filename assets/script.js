@@ -129,6 +129,35 @@ const phrases = [
   items.forEach((item) => io.observe(item));
 })();
 
+// --- Email copy-to-clipboard ---
+(function emailCopy() {
+  const btn = document.getElementById('email-copy');
+  const feedback = document.getElementById('copy-feedback');
+  if (!btn || !feedback) return;
+  const email = btn.dataset.email;
+  let hideTimer;
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch (e) {
+      const temp = document.createElement('textarea');
+      temp.value = email;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); } catch (e2) {}
+      temp.remove();
+    }
+    feedback.classList.add('show');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => feedback.classList.remove('show'), 1600);
+  }
+
+  btn.addEventListener('click', copyEmail);
+})();
+
 // --- LinkedIn link ---
 (function linkedin() {
   const link = document.getElementById('linkedin-link');
@@ -345,6 +374,7 @@ function rewardBurst(card, x, y) {
   const REPEL_STRENGTH = 34;
   const MIN_GAP = 46;
   let mouse = { x: -9999, y: -9999 };
+  let burstUntil = 0;
   let particleRGB = document.documentElement.getAttribute('data-theme') === 'light' ? '28, 26, 23' : '244, 237, 225';
   window.addEventListener('themechange', (e) => {
     particleRGB = e.detail === 'light' ? '28, 26, 23' : '244, 237, 225';
@@ -372,18 +402,25 @@ function rewardBurst(card, x, y) {
 
   function frame() {
     ctx.clearRect(0, 0, w, h);
+    const bursting = Date.now() < burstUntil;
 
     points.forEach((p) => {
       let tx = p.ox;
       let ty = p.oy;
-      const dmx = p.ox - mouse.x;
-      const dmy = p.oy - mouse.y;
-      const mdist = Math.sqrt(dmx * dmx + dmy * dmy);
-      if (mdist < REPEL_DIST) {
-        const f = (REPEL_DIST - mdist) / REPEL_DIST;
-        const angle = Math.atan2(dmy, dmx);
-        tx = p.ox + Math.cos(angle) * f * REPEL_STRENGTH;
-        ty = p.oy + Math.sin(angle) * f * REPEL_STRENGTH;
+
+      if (bursting) {
+        tx = p.burstX;
+        ty = p.burstY;
+      } else {
+        const dmx = p.ox - mouse.x;
+        const dmy = p.oy - mouse.y;
+        const mdist = Math.sqrt(dmx * dmx + dmy * dmy);
+        if (mdist < REPEL_DIST) {
+          const f = (REPEL_DIST - mdist) / REPEL_DIST;
+          const angle = Math.atan2(dmy, dmx);
+          tx = p.ox + Math.cos(angle) * f * REPEL_STRENGTH;
+          ty = p.oy + Math.sin(angle) * f * REPEL_STRENGTH;
+        }
       }
 
       p.x += (tx - p.x) * 0.14;
@@ -395,6 +432,19 @@ function rewardBurst(card, x, y) {
     });
     requestAnimationFrame(frame);
   }
+
+  function burst() {
+    burstUntil = Date.now() + 1000;
+    points.forEach((p) => {
+      const angle = Math.random() * Math.PI * 2;
+      const dist = Math.max(w, h) * (0.9 + Math.random() * 0.9);
+      p.burstX = p.ox + Math.cos(angle) * dist;
+      p.burstY = p.oy + Math.sin(angle) * dist;
+    });
+  }
+
+  const egg = document.getElementById('footer-egg');
+  if (egg) egg.addEventListener('click', burst);
 
   window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
   window.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });

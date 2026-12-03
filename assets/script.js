@@ -344,30 +344,11 @@ function rewardBurst(card, x, y) {
   const REPEL_DIST = 90;
   const REPEL_STRENGTH = 34;
   const MIN_GAP = 46;
-  const CONTENT_PAD = 16;
   let mouse = { x: -9999, y: -9999 };
   let particleRGB = document.documentElement.getAttribute('data-theme') === 'light' ? '28, 26, 23' : '244, 237, 225';
   window.addEventListener('themechange', (e) => {
     particleRGB = e.detail === 'light' ? '28, 26, 23' : '244, 237, 225';
   });
-
-  const obstacleEls = Array.from(document.querySelectorAll(
-    '.hero-copy, .hero-photo-frame, .section-head, .timeline-item, .rail-card, .contact-title, .contact-links'
-  ));
-
-  function pushOutOfRect(x, y, rect) {
-    const left = rect.left - CONTENT_PAD;
-    const right = rect.right + CONTENT_PAD;
-    const top = rect.top - CONTENT_PAD;
-    const bottom = rect.bottom + CONTENT_PAD;
-    if (x < left || x > right || y < top || y > bottom) return null;
-    const dl = x - left, dr = right - x, dt = y - top, db = bottom - y;
-    const min = Math.min(dl, dr, dt, db);
-    if (min === dl) return { x: left, y };
-    if (min === dr) return { x: right, y };
-    if (min === dt) return { x, y: top };
-    return { x, y: bottom };
-  }
 
   function resize() {
     w = canvas.width = window.innerWidth;
@@ -392,35 +373,17 @@ function rewardBurst(card, x, y) {
   function frame() {
     ctx.clearRect(0, 0, w, h);
 
-    const rects = [];
-    for (let i = 0; i < obstacleEls.length; i++) {
-      const r = obstacleEls[i].getBoundingClientRect();
-      if (r.width === 0 && r.height === 0) continue;
-      if (r.bottom < -CONTENT_PAD || r.top > h + CONTENT_PAD) continue;
-      rects.push(r);
-    }
-
     points.forEach((p) => {
-      let tx = null;
-      let ty = null;
-
-      for (let i = 0; i < rects.length; i++) {
-        const pushed = pushOutOfRect(p.ox, p.oy, rects[i]);
-        if (pushed) { tx = pushed.x; ty = pushed.y; break; }
-      }
-
-      if (tx === null) {
-        tx = p.ox;
-        ty = p.oy;
-        const dmx = p.ox - mouse.x;
-        const dmy = p.oy - mouse.y;
-        const mdist = Math.sqrt(dmx * dmx + dmy * dmy);
-        if (mdist < REPEL_DIST) {
-          const f = (REPEL_DIST - mdist) / REPEL_DIST;
-          const angle = Math.atan2(dmy, dmx);
-          tx = p.ox + Math.cos(angle) * f * REPEL_STRENGTH;
-          ty = p.oy + Math.sin(angle) * f * REPEL_STRENGTH;
-        }
+      let tx = p.ox;
+      let ty = p.oy;
+      const dmx = p.ox - mouse.x;
+      const dmy = p.oy - mouse.y;
+      const mdist = Math.sqrt(dmx * dmx + dmy * dmy);
+      if (mdist < REPEL_DIST) {
+        const f = (REPEL_DIST - mdist) / REPEL_DIST;
+        const angle = Math.atan2(dmy, dmx);
+        tx = p.ox + Math.cos(angle) * f * REPEL_STRENGTH;
+        ty = p.oy + Math.sin(angle) * f * REPEL_STRENGTH;
       }
 
       p.x += (tx - p.x) * 0.14;

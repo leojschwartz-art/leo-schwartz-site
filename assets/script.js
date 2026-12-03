@@ -315,6 +315,8 @@ function rewardBurst(card, x, y) {
   let mouseY = window.innerHeight / 2;
   let ringX = mouseX;
   let ringY = mouseY;
+  let ringVX = 0;
+  let ringVY = 0;
 
   window.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;
@@ -323,9 +325,20 @@ function rewardBurst(card, x, y) {
   });
 
   function loop() {
+    const prevX = ringX;
+    const prevY = ringY;
     ringX += (mouseX - ringX) * 0.18;
     ringY += (mouseY - ringY) * 0.18;
-    ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+    ringVX += ((ringX - prevX) - ringVX) * 0.3;
+    ringVY += ((ringY - prevY) - ringVY) * 0.3;
+
+    const speed = Math.hypot(ringVX, ringVY);
+    const stretch = Math.min(speed * 0.09, 0.45);
+    const angle = speed > 0.05 ? Math.atan2(ringVY, ringVX) * (180 / Math.PI) : 0;
+
+    ring.style.transform =
+      `translate(${ringX}px, ${ringY}px) translate(-50%, -50%) ` +
+      `rotate(${angle}deg) scale(${1 + stretch}, ${1 - stretch * 0.6})`;
     requestAnimationFrame(loop);
   }
   loop();
@@ -337,14 +350,15 @@ function rewardBurst(card, x, y) {
   });
 })();
 
-// --- Particle constellation background ---
-(function particleNetwork() {
+// --- Repelling dots background ---
+(function repellingDots() {
   const canvas = document.getElementById('net-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  let w, h, particles;
-  const LINK_DIST = 130;
-  const MOUSE_DIST = 160;
+  let w, h, points;
+  const REPEL_DIST = 90;
+  const REPEL_STRENGTH = 34;
+  const MIN_GAP = 64;
   let mouse = { x: -9999, y: -9999 };
   let particleRGB = document.documentElement.getAttribute('data-theme') === 'light' ? '28, 26, 23' : '244, 237, 225';
   window.addEventListener('themechange', (e) => {
@@ -354,54 +368,44 @@ function rewardBurst(card, x, y) {
   function resize() {
     w = canvas.width = window.innerWidth;
     h = canvas.height = window.innerHeight;
-    const count = Math.round((w * h) / 16000);
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.3,
-      vy: (Math.random() - 0.5) * 0.3,
-    }));
+    const target = Math.round((w * h) / 15000);
+    points = [];
+    let attempts = 0;
+    while (points.length < target && attempts < target * 40) {
+      attempts++;
+      const x = Math.random() * w;
+      const y = Math.random() * h;
+      let ok = true;
+      for (let i = 0; i < points.length; i++) {
+        const dx = points[i].ox - x;
+        const dy = points[i].oy - y;
+        if (dx * dx + dy * dy < MIN_GAP * MIN_GAP) { ok = false; break; }
+      }
+      if (ok) points.push({ ox: x, oy: y, x, y });
+    }
   }
 
   function frame() {
     ctx.clearRect(0, 0, w, h);
-    particles.forEach((p) => {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
-    });
-
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < LINK_DIST) {
-          ctx.strokeStyle = `rgba(${particleRGB}, ${0.12 * (1 - dist / LINK_DIST)})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.stroke();
-        }
-      }
-      const dmx = particles[i].x - mouse.x;
-      const dmy = particles[i].y - mouse.y;
+    points.forEach((p) => {
+      const dmx = p.ox - mouse.x;
+      const dmy = p.oy - mouse.y;
       const mdist = Math.sqrt(dmx * dmx + dmy * dmy);
-      if (mdist < MOUSE_DIST) {
-        ctx.strokeStyle = `rgba(79, 195, 255, ${0.35 * (1 - mdist / MOUSE_DIST)})`;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(particles[i].x, particles[i].y);
-        ctx.lineTo(mouse.x, mouse.y);
-        ctx.stroke();
+      let tx = p.ox;
+      let ty = p.oy;
+      if (mdist < REPEL_DIST) {
+        const f = (REPEL_DIST - mdist) / REPEL_DIST;
+        const angle = Math.atan2(dmy, dmx);
+        tx = p.ox + Math.cos(angle) * f * REPEL_STRENGTH;
+        ty = p.oy + Math.sin(angle) * f * REPEL_STRENGTH;
       }
-      ctx.fillStyle = `rgba(${particleRGB}, 0.5)`;
+      p.x += (tx - p.x) * 0.12;
+      p.y += (ty - p.y) * 0.12;
+      ctx.fillStyle = `rgba(${particleRGB}, 0.28)`;
       ctx.beginPath();
-      ctx.arc(particles[i].x, particles[i].y, 1.6, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
       ctx.fill();
-    }
+    });
     requestAnimationFrame(frame);
   }
 

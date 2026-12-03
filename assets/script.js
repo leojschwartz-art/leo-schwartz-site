@@ -377,8 +377,10 @@ function rewardBurst(card, x, y) {
   let mouse = { x: -9999, y: -9999 };
   let burstUntil = 0;
   let particleRGB = document.documentElement.getAttribute('data-theme') === 'light' ? '28, 26, 23' : '244, 237, 225';
+  let lineRGB = document.documentElement.getAttribute('data-theme') === 'light' ? '28, 26, 23' : '46, 159, 220';
   window.addEventListener('themechange', (e) => {
     particleRGB = e.detail === 'light' ? '28, 26, 23' : '244, 237, 225';
+    lineRGB = e.detail === 'light' ? '28, 26, 23' : '46, 159, 220';
   });
 
   function resize() {
@@ -435,7 +437,7 @@ function rewardBurst(card, x, y) {
         const dy = points[i].y - points[j].y;
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < LINK_DIST) {
-          ctx.strokeStyle = `rgba(${particleRGB}, ${0.5 * (1 - dist / LINK_DIST)})`;
+          ctx.strokeStyle = `rgba(${lineRGB}, ${0.5 * (1 - dist / LINK_DIST)})`;
           ctx.lineWidth = 1.2;
           ctx.beginPath();
           ctx.moveTo(points[i].x, points[i].y);

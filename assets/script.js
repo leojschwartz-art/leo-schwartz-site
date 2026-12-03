@@ -358,7 +358,7 @@ function rewardBurst(card, x, y) {
   let w, h, points;
   const REPEL_DIST = 90;
   const REPEL_STRENGTH = 34;
-  const MIN_GAP = 64;
+  const MIN_GAP = 46;
   let mouse = { x: -9999, y: -9999 };
   let particleRGB = document.documentElement.getAttribute('data-theme') === 'light' ? '28, 26, 23' : '244, 237, 225';
   window.addEventListener('themechange', (e) => {
@@ -368,7 +368,7 @@ function rewardBurst(card, x, y) {
   function resize() {
     w = canvas.width = window.innerWidth;
     h = canvas.height = window.innerHeight;
-    const target = Math.round((w * h) / 15000);
+    const target = Math.round((w * h) / 8500);
     points = [];
     let attempts = 0;
     while (points.length < target && attempts < target * 40) {
@@ -401,7 +401,7 @@ function rewardBurst(card, x, y) {
       }
       p.x += (tx - p.x) * 0.12;
       p.y += (ty - p.y) * 0.12;
-      ctx.fillStyle = `rgba(${particleRGB}, 0.28)`;
+      ctx.fillStyle = `rgba(${particleRGB}, 0.38)`;
       ctx.beginPath();
       ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
       ctx.fill();

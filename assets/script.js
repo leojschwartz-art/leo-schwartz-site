@@ -115,21 +115,6 @@ const phrases = [
   onScroll();
 })();
 
-// --- Scroll reveal ---
-(function scrollReveal() {
-  const targets = document.querySelectorAll('.section-head, .rail-card, .contact-title, .contact-links');
-  targets.forEach((t) => t.classList.add('reveal'));
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  targets.forEach((t) => io.observe(t));
-})();
-
 // --- Timeline reveal ---
 (function timeline() {
   const container = document.getElementById('timeline-list');

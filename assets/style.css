@@ -433,31 +433,6 @@ body.nav-menu-open { overflow: hidden; }
   .hero-photo-tag { display: none; }
 }
 
-/* ---------- scroll cue ---------- */
-
-.scroll-cue {
-  position: absolute;
-  left: clamp(1.25rem, 4vw, 3rem);
-  bottom: 2.4rem;
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--cream-dim);
-}
-
-.scroll-cue-line {
-  width: 1px;
-  height: 46px;
-  background: var(--card-border);
-  display: block;
-  overflow: hidden;
-}
-
-@media (max-width: 640px) { .scroll-cue { display: none; } }
 
 /* ---------- scroll reveal ---------- */
 

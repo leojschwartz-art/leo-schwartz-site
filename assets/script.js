@@ -373,6 +373,7 @@ function rewardBurst(card, x, y) {
   const REPEL_DIST = 90;
   const REPEL_STRENGTH = 34;
   const MIN_GAP = 46;
+  const LINK_DIST = 120;
   let mouse = { x: -9999, y: -9999 };
   let burstUntil = 0;
   let particleRGB = document.documentElement.getAttribute('data-theme') === 'light' ? '28, 26, 23' : '244, 237, 225';
@@ -426,6 +427,25 @@ function rewardBurst(card, x, y) {
       const ease = bursting ? 0.02 : 0.14;
       p.x += (tx - p.x) * ease;
       p.y += (ty - p.y) * ease;
+    });
+
+    for (let i = 0; i < points.length; i++) {
+      for (let j = i + 1; j < points.length; j++) {
+        const dx = points[i].x - points[j].x;
+        const dy = points[i].y - points[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < LINK_DIST) {
+          ctx.strokeStyle = `rgba(${particleRGB}, ${0.14 * (1 - dist / LINK_DIST)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(points[i].x, points[i].y);
+          ctx.lineTo(points[j].x, points[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    points.forEach((p) => {
       ctx.fillStyle = `rgba(${particleRGB}, 0.6)`;
       ctx.beginPath();
       ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);

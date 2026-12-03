@@ -475,3 +475,43 @@ function rewardBurst(card, x, y) {
   resize();
   frame();
 })();
+
+// --- Footer egg: everything tumbles off the screen ---
+(function pageTumble() {
+  const egg = document.getElementById('footer-egg');
+  if (!egg) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const blocks = Array.from(document.querySelectorAll('nav.nav, header.hero, main > section, footer.footer'));
+  let busy = false;
+
+  function tumble() {
+    if (busy) return;
+    busy = true;
+
+    blocks.forEach((el, i) => {
+      const delay = i * 70;
+      const rotate = (Math.random() * 70 - 35).toFixed(1);
+      const driftX = (Math.random() * 220 - 110).toFixed(0);
+      el.style.transition = `transform 1.1s cubic-bezier(.55,.06,.68,.19) ${delay}ms, opacity 1s ease ${delay}ms`;
+      el.style.transform = `translate(${driftX}px, 130vh) rotate(${rotate}deg)`;
+      el.style.opacity = '0';
+      el.style.pointerEvents = 'none';
+    });
+
+    setTimeout(() => {
+      blocks.forEach((el, i) => {
+        const delay = i * 60;
+        el.style.transition = `transform 0.9s cubic-bezier(.17,.89,.32,1.28) ${delay}ms, opacity 0.6s ease ${delay}ms`;
+        el.style.transform = '';
+        el.style.opacity = '';
+      });
+      setTimeout(() => {
+        blocks.forEach((el) => { el.style.pointerEvents = ''; });
+        busy = false;
+      }, 1500);
+    }, 2000);
+  }
+
+  egg.addEventListener('click', tumble);
+})();

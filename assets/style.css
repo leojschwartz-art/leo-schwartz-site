@@ -809,7 +809,9 @@ html[data-theme="light"] .rail-card { --pulse-color: #1c1a17; }
   margin: 0 0 1.8rem;
 }
 
-.contact-links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+
+.contact-links .btn { font-size: 0.72rem; padding: 0.65rem 1.2rem; }
 
 .copy-wrap { position: relative; display: inline-flex; }
 
@@ -855,16 +857,19 @@ html[data-theme="light"] .rail-card { --pulse-color: #1c1a17; }
 
 .footer-egg {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--cream-faint);
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--lime);
+  opacity: 0.55;
   background: none;
   border: none;
-  padding: 0 0.15rem;
+  padding: 0 0.3rem;
   cursor: pointer;
-  transition: color 0.3s ease, transform 0.3s ease;
+  vertical-align: middle;
+  transition: color 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
-.footer-egg:hover { color: var(--lime); transform: scale(1.4); }
+.footer-egg:hover { opacity: 1; transform: scale(1.4); }
 
 /* ---------- print ---------- */
 
